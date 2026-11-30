@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Care Compass Case Study | Manusha Thatikonda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction: a clinical, premium dark UI. Deep slate ground, sky-blue as the one interface accent, emerald only for "covered / good".
+   Layout: sticky nav with scroll-spy, hero beside a live-style estimate card, bento grids, glass cards, two working demos (cost calculator, bill decoder). */
+:root{
+  --bg:#0a0f1e; --bg-2:#0e1526; --surface:#131b30; --surface-2:#1a2542; --ink:#f1f5f9; --muted:#9aa9bf; --line:rgba(148,163,184,.17); --line-2:rgba(148,163,184,.3);
+  --accent:#E8A33D; --accent-text:#F0C179; --accent-ink:#16213E; --wordmark:#EBE1BA; --good:#34d399; --bad:#fb923c; --track:#1d2940;
+  --glow:rgba(232,163,61,.16); --shadow:0 24px 60px rgba(0,0,0,.4);
+  --warn:#f2c26b; --warn-bg:#33260a; --warn-line:#6b4d14;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:80;background:var(--bg)}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.8vw,3.1rem);font-weight:800;letter-spacing:-.025em}
+h3{font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.2em}
+li{margin-bottom:.4em}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:84px;position:relative}
+.band.alt{background:var(--bg-2);border-block:1px solid var(--line)}
+.small{font-size:.9rem;color:var(--muted)}
+.prose{max-width:42em}
+.lede{font-size:1.22rem;max-width:36em;color:var(--ink);margin-top:16px}
+.todo{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px dashed var(--warn-line);border-radius:6px;padding:1px 8px;font-size:.82rem;font-family:var(--font-mono)}
+.sec-head{margin-bottom:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px}
+.eyebrow b{font-weight:500;background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:999px;padding:2px 10px}
+.k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+
+/* nav */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{max-width:1240px;display:flex;align-items:center;gap:18px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.7rem);color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.bn{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;letter-spacing:-.01em;color:var(--wordmark);position:relative}
+.lg-glint{stroke-dasharray:0 100;opacity:0}
+.lg{transform-box:fill-box;transform-origin:50% 55%}
+@media (prefers-reduced-motion:no-preference){
+  .lg-shield{stroke-dasharray:100;animation:lg-draw 1s ease-out both,lg-fill .5s ease-out .6s both}
+  .lg-ecg{stroke-dasharray:100;animation:lg-draw .8s ease-out .7s both}
+  .lg-glint{opacity:1;stroke-dasharray:16 100;animation:lg-sweep 3.6s ease-in-out 1.8s infinite}
+  .lg{animation:lg-beat 3.6s ease-in-out 1.8s infinite}
+}
+@keyframes lg-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes lg-fill{from{fill:transparent}to{fill:#24335C}}
+@keyframes lg-sweep{0%{stroke-dashoffset:16}55%,100%{stroke-dashoffset:-100}}
+@keyframes lg-beat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.09)}16%{transform:scale(1)}24%{transform:scale(1.06)}32%{transform:scale(1)}}
+.logo{flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(232,163,61,.35))}
+.brand i.x{width:14px;height:14px;border-radius:50%;background:var(--good);box-shadow:0 0 14px var(--good);display:inline-block}
+.topbar nav{display:flex;gap:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);padding-inline:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{color:var(--muted);text-decoration:none;font-size:.86rem;padding:7px 9px;border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.topbar nav a:hover{color:var(--ink);background:var(--surface)}
+.topbar nav a.current{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 -2px 0 var(--accent)}
+.tt{font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tt:hover{border-color:var(--accent)}
+#prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:90;background:linear-gradient(90deg,var(--accent),var(--good));transform-origin:0 50%;transform:scaleX(0)}
+
+/* hero */
+.hero{padding-block:72px 64px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(900px 460px at 88% -8%, var(--glow), transparent 70%),radial-gradient(700px 380px at -6% 108%, color-mix(in srgb,var(--good) 10%,transparent), transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{font-family:var(--font-mono);font-size:.74rem;border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;color:var(--muted);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.tag.live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);font-weight:500}
+.appname{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,4.4vw,2.6rem);letter-spacing:-.03em;line-height:1;margin-bottom:18px;background:linear-gradient(100deg,var(--accent-text),var(--good));-webkit-background-clip:text;background-clip:text;color:transparent}
+.appname i{width:16px;height:16px;border-radius:50%;background:var(--good);box-shadow:0 0 22px var(--good);flex:none}
+.byline{margin:0 0 18px;font-size:.98rem;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:600}
+.hero h1{font-size:clamp(2.8rem,7.6vw,5.4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent-text),var(--good));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1.1rem,2.2vw,1.32rem);max-width:33em;margin:24px 0 30px;color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:1rem;padding:14px 24px;border-radius:12px;text-decoration:none;border:1px solid var(--line-2);cursor:pointer;color:var(--ink);background:var(--surface);transition:transform .15s,border-color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 10px 30px var(--glow)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.repo-msg{margin:10px 0 0;font-size:.88rem;color:var(--accent-text)}
+.cred{font-family:var(--font-mono);font-size:.84rem;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:2px 8px;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.copy{padding:3px 12px;font-size:.78rem}
+.test-note{font-size:.88rem;color:var(--muted);margin:18px 0 0;max-width:44em}
+.mock{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 92%,transparent),var(--surface));border:1px solid var(--line-2);border-radius:22px;padding:24px;box-shadow:var(--shadow);position:relative}
+.mock::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7}
+.mock .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+.pill{white-space:nowrap;flex:none;font-family:var(--font-mono);font-size:.72rem;border-radius:999px;padding:3px 10px;color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);border:1px solid color-mix(in srgb,var(--good) 40%,transparent)}
+.mock .amt{font-family:var(--font-display);font-size:clamp(3.4rem,8vw,4.8rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin:18px 0 4px}
+.mock .bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--track);margin:16px 0 8px}
+.mock .bar i{display:block;height:100%}
+.mock .bar .a{background:var(--accent)} .mock .bar .b{background:var(--good)}
+.mock ul{list-style:none;padding:0;margin:16px 0 0;font-size:.9rem;display:grid;gap:8px}
+.mock li{display:flex;justify-content:space-between;gap:10px;margin:0;padding-top:8px;border-top:1px dashed var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+.stat{background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;min-width:0}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(2rem,4vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{display:block;font-size:.86rem;color:var(--muted);margin-top:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.three a{display:block;border:1px solid var(--line);background:transparent;border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.three a:hover{border-color:var(--accent);background:var(--surface)}
+.three b{display:block;font-family:var(--font-display);font-size:1.05rem}
+.three span{color:var(--muted);font-size:.9rem}
+
+/* cards */
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 55%,var(--surface)),var(--surface));border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--shadow)}
+.card h3{margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cell{min-width:0}
+.rule{border-top:2px solid var(--accent);padding-top:14px;min-width:0}
+.glance{display:grid;gap:0}
+.glance div{display:grid;grid-template-columns:7.2rem 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.96rem}
+.glance div:first-child{border-top:0;padding-top:0}
+.glance dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.glance dd{margin:0}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}
+.ctrl{display:grid;gap:18px;align-content:start}
+.ctrl label,.ctrl .lbl{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-weight:600;padding:13px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.receipt{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line-2);border-radius:20px;padding:26px 28px;font-family:var(--font-mono);font-size:.9rem;box-shadow:var(--shadow)}
+.receipt .who{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.8rem;border-bottom:1px dashed var(--line-2);padding-bottom:12px;flex-wrap:wrap}
+.receipt .big{font-family:var(--font-display);font-size:clamp(3.4rem,9vw,5.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin:18px 0 4px}
+.receipt .of{color:var(--muted)}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:18px 0 8px;background:var(--track)}
+.split i{display:block;height:100%;transition:width .4s}
+.split .you{background:var(--accent)} .split .plan{background:var(--good)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend b{color:var(--ink);font-weight:500}
+.why{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line-2);font-family:var(--font-body);font-size:.96rem}
+.fine{margin:10px 0 0;font-size:.8rem;color:var(--muted);font-family:var(--font-body)}
+
+/* decoder */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.tabs button{font:inherit;font-size:.94rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.decode{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:start}
+.bill{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;font-family:var(--font-mono);font-size:.88rem;overflow:hidden;box-shadow:var(--shadow)}
+.bill .head{padding:14px 18px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:13px 18px;border-bottom:1px dashed var(--line);align-items:baseline}
+.line .nm{min-width:0;overflow-wrap:anywhere}
+.line .why2{grid-column:1/-1;font-family:var(--font-body);color:var(--muted);font-size:.85rem;margin-top:-6px}
+.line.pending{opacity:.3}
+.line.now{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.owe{font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:6px;padding:1px 8px}
+.bill .tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 18px;font-weight:500;font-size:1rem}
+.side{display:grid;gap:14px}
+.meter{height:14px;border-radius:999px;background:var(--track);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);transition:width .45s;border-radius:999px}
+.stepbtns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* big numbers */
+.bignums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bignum{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 55%,var(--surface)),var(--surface));border:1px solid var(--line);border-radius:22px;padding:28px 28px 26px;min-width:0}
+.bignum b{display:block;font-family:var(--font-display);font-size:clamp(3.4rem,8vw,5.6rem);font-weight:800;letter-spacing:-.045em;line-height:.95;background:linear-gradient(100deg,var(--accent-text),var(--good));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum p{margin:14px 0 0;max-width:24em;color:var(--muted);font-size:.98rem}
+.bignum p em{font-style:normal;color:var(--ink)}
+
+/* bars + ring */
+.group-title{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.bars{display:grid;gap:16px;margin:16px 0 8px}
+.bar-row{display:grid;gap:6px}
+.bar-label{font-size:.95rem;line-height:1.35}
+.bar-label i{font-style:normal;color:var(--muted);font-size:.84rem}
+.bar-track{display:flex;align-items:center;gap:12px;background:var(--track);border-radius:999px;height:28px;padding-right:12px}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,transparent),var(--accent));width:calc((100% - 3.8rem) * var(--v))}
+.bar-fill.g{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 65%,transparent),var(--good))}
+.bar-fill.m{background:linear-gradient(90deg,color-mix(in srgb,var(--muted) 55%,transparent),var(--muted))}
+.bar-val{font-family:var(--font-mono);font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.ring{display:grid;place-items:center;position:relative;width:176px;height:176px;margin:4px auto 10px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{stroke:var(--track)} .ring .f{stroke:var(--accent)}
+.ring div{position:absolute;text-align:center;line-height:1}
+.ring b{font-family:var(--font-display);font-size:2.8rem;font-weight:800;letter-spacing:-.03em;display:block}
+.ring span{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em}
+
+/* diagram */
+.diagram{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr);grid-template-rows:auto 56px auto 56px auto;grid-template-areas:". . ai . ." ". . v1 . ." "ch h1 lg h2 da" ". . v2 . ." ". . of . .";padding:28px;border:1px solid var(--line-2);border-radius:24px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--surface);box-shadow:0 18px 50px var(--glow)}
+.node{position:relative;background:var(--surface-2);border:1px solid var(--line-2);border-radius:16px;padding:16px 18px 16px;min-width:0}
+.node .kick{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.node h4{font-family:var(--font-display);font-size:1.08rem;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px;font-weight:700}
+.node ul{margin:0;padding:0;list-style:none;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.node li{position:relative;padding-left:14px;margin-bottom:6px}
+.node li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.node.ai{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 30px var(--glow)}
+.node.ai .kick{color:var(--accent-text)}
+.n-ch{grid-area:ch}.n-lg{grid-area:lg;border-color:var(--accent)}.n-da{grid-area:da}.n-ai{grid-area:ai}.n-of{grid-area:of}
+.cn{display:flex;align-items:center;justify-content:center;color:var(--accent-text);min-width:0}
+.cn span{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.cn.h{flex-direction:column;gap:3px}
+.cn.h svg{width:100%;height:12px}
+.cn.v{display:grid;grid-template-columns:1fr 12px 1fr;column-gap:10px;align-items:stretch}
+.cn.v span{grid-column:3;align-self:center;text-align:left}
+.cn.v svg{grid-column:2}
+.cn.v svg{width:12px;height:100%;flex:none}
+.cn.v span{white-space:normal;max-width:130px}
+.c-h1{grid-area:h1}.c-h2{grid-area:h2}.c-v1{grid-area:v1}.c-v2{grid-area:v2}
+.cn .dash{stroke-dasharray:3 3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1em;padding:0;list-style:none}
+.chips li{margin:0;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.84rem;font-family:var(--font-mono)}
+
+/* screens + video */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shot{border:2px dashed var(--warn-line);border-radius:18px;padding:18px;min-height:170px;display:grid;align-content:center;gap:8px;background:var(--surface);text-align:center;font-size:.9rem;color:var(--muted)}
+.shot b{color:var(--ink);font-family:var(--font-display);font-size:1.05rem}
+.video{display:grid;place-items:center;text-align:center;padding:24px;aspect-ratio:16/9;max-width:100%;border-radius:22px;text-decoration:none;color:var(--ink);border:1px solid var(--accent);background:radial-gradient(600px 260px at 50% 0%, var(--glow), transparent 70%),linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow);transition:transform .2s}
+.video:hover{transform:translateY(-3px)}
+.play{width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1.5rem;margin:0 auto 14px;box-shadow:0 0 36px var(--glow)}
+.vplayer{display:block;width:100%;max-width:100%;aspect-ratio:16/9;background:#000;border-radius:22px;border:1px solid var(--accent);box-shadow:var(--shadow)}
+.shotlist{padding-left:0;font-size:.95rem;margin:0}
+.shotlist li{display:grid;grid-template-columns:3.6rem 1fr;gap:12px;list-style:none;border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+.shotlist .t{font-family:var(--font-mono);color:var(--accent-text);font-size:.86rem}
+
+
+/* whatsapp animation */
+.wa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;margin-top:72px}
+.wa-steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.wa-steps li{display:grid;grid-template-columns:2rem 1fr;gap:12px;align-items:start;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;transition:border-color .25s,background .25s}
+.wa-steps li b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;font-family:var(--font-mono);font-size:.82rem;font-weight:500;border:1px solid var(--line-2);color:var(--muted)}
+.wa-steps li span{font-size:.95rem;line-height:1.4}
+.wa-steps li.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.wa-steps li.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wa-steps li.done b{border-color:var(--good);color:var(--good)}
+.phone{width:100%;max-width:360px;margin-inline:auto;border:1px solid var(--line-2);border-radius:32px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--surface-2);border-bottom:1px solid var(--line-2)}
+.ph-head i{width:36px;height:36px;border-radius:50%;background:#24335C;border:2px solid #E8A33D;display:grid;place-items:center;flex:none}
+.ph-head i svg{width:18px;height:18px}
+.ph-head b{display:block;font-size:.95rem;line-height:1.2}
+.ph-head span{display:block;font-size:.72rem;color:var(--good)}
+.chat{height:470px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--bg) 60%,var(--surface));scrollbar-width:thin}
+.msg{max-width:84%;padding:8px 12px 7px;border-radius:14px;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
+.msg small{display:block;margin-top:4px;font-size:.66rem;opacity:.6;text-align:right}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-top-left-radius:4px}
+.msg.me{align-self:flex-end;background:color-mix(in srgb,var(--good) 24%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 40%,transparent);border-top-right-radius:4px}
+.msg ol{margin:6px 0 0;padding-left:1.2em}
+.msg ol li{margin:0 0 2px}
+.msg em{font-style:normal;color:var(--accent-text);font-weight:600}
+.msg.ok{border-color:var(--good)}
+.msg.ill{border-style:dashed}
+.msg.hide{display:none}
+.qr{display:grid;margin:8px -12px -2px;border-top:1px solid var(--line)}
+.qr i{font-style:normal;text-align:center;padding:9px 6px;font-size:.86rem;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+.qr i.g{color:var(--good);border-bottom:0}
+.qr+small{margin-top:2px}
+.typing{align-self:flex-start;display:none;gap:4px;padding:11px 14px;border-radius:14px;border-top-left-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.typing.on{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.5}
+.wa-ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media (prefers-reduced-motion:no-preference){
+  .msg.pop{animation:pop .3s ease-out}
+  .typing.on i{animation:dot 1s infinite}
+  .typing.on i:nth-child(2){animation-delay:.15s}.typing.on i:nth-child(3){animation-delay:.3s}
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* tables, lists */
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:580px}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface-2)}
+td:first-child{font-weight:600}
+.checks{list-style:none;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:1.6rem 1fr;gap:6px;margin:0}
+.checks li::before{content:"\2713";color:var(--good);font-weight:700}
+.callout{border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--ink);border-radius:18px;padding:18px 22px;margin-top:18px}
+.risk{border-left:3px solid var(--accent)}
+.sources{list-style:none;margin:14px 0 0;padding:0;font-size:.96rem;line-height:1.6;text-align:left}
+.sources a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.sources a:hover{color:var(--ink)}
+.sources li{padding-left:1.75em;text-indent:-1.75em;margin:0 0 1em;overflow-wrap:anywhere;color:var(--ink)}
+.sources li:last-child{margin-bottom:0}
+.sources a{font-size:.92em;word-break:break-word}
+footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .band{padding-block:56px}
+  .hero{padding-block:44px 44px}
+  .hero-grid,.calc,.decode,.grid2,.grid3,.shots,.pair,.three,.bignums{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:32px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diagram{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"ch" "h1" "lg" "h2" "da" "ai" "of";padding:16px;gap:0}
+  .cn.h{height:52px;flex-direction:row;gap:10px}
+  .cn.h svg{transform:rotate(90deg);width:56px;height:12px}
+  .c-v1,.c-v2{display:none}
+  .n-ai,.n-of{margin-top:14px}
+  .n-ai::before{content:"Called by the logic layer"}
+  .n-of::before{content:"Triggered by the logic layer"}
+  .n-ai::before,.n-of::before{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  .glance div{grid-template-columns:1fr;gap:2px}
+  .wa{grid-template-columns:minmax(0,1fr);margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.split i,.meter i,.card,.btn,.video{transition:none}}
+
+.diagram,.layers{--c-ch:#60a5fa;--c-lg:#E8A33D;--c-da:#34d399;--c-ai:#a78bfa;--c-of:#fb923c}
+.node{--c:var(--accent);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.node::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.node:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 14px 34px color-mix(in srgb,var(--c) 28%,transparent)}
+.n-ch{--c:var(--c-ch)}.n-lg{--c:var(--c-lg)}.n-da{--c:var(--c-da)}.n-ai{--c:var(--c-ai)}.n-of{--c:var(--c-of)}
+.node,.node.ai,.n-lg{border-color:color-mix(in srgb,var(--c) 45%,var(--line-2))}
+.node.ai{box-shadow:0 10px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.node.ai .kick{color:var(--c)}
+.nh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.nh h4{margin:0}.nh .kick{margin:0 0 2px;color:var(--c)}
+.ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.ico svg{width:22px;height:22px}
+.node li::before{background:var(--c)}
+.cn{position:relative}
+.cn::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px 2px var(--accent);opacity:0}
+.cn.h::after{left:0;top:calc(50% + 4px);animation:flowx 2.4s ease-in-out infinite}
+.cn.v::after{top:0;left:calc(50% - 5px - 0px);animation:flowy 2.4s ease-in-out infinite}
+.c-h2::after{animation-delay:.6s!important}.c-v2::after{animation-delay:1.2s!important}
+@keyframes flowx{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+@keyframes flowy{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cn::after{display:none}.node{transition:none}}
+@media (max-width:820px){.cn.h::after{left:50%;top:0;animation:flowy 2.4s ease-in-out infinite}.c-h2::after{animation-delay:.6s}.node:hover{transform:none}}
+
+.hiw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px;counter-reset:hs}
+.hs{position:relative;padding:18px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}
+.hs b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--font-mono);font-size:.85rem;margin-bottom:10px}
+.hs h4{font-size:1.02rem;margin:0 0 6px}
+.hs p{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.hs:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:22px;color:var(--accent-text);font-size:1rem;background:var(--bg-2);z-index:1}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.layer{--c:var(--accent);padding:16px 18px;border:1px solid var(--line-2);border-top:3px solid var(--c);border-radius:16px;background:var(--surface);min-width:0}
+.layer h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin:0 0 10px;font-weight:500}
+.layer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.layer li{display:grid;gap:2px}
+.layer li b{font-size:.92rem}
+.layer li span{font-size:.84rem;line-height:1.4;color:var(--muted)}
+@media (max-width:900px){.hiw{grid-template-columns:repeat(2,minmax(0,1fr))}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}.hs::after{display:none}}
+@media (max-width:600px){.hiw,.layers{grid-template-columns:minmax(0,1fr)}}
+
+.dgm{display:none}
+.dgm,.diagram,.layers{--c-ch:#60a5fa;--c-lg:#E8A33D;--c-da:#34d399;--c-ai:#a78bfa;--c-of:#fb923c}
+.dgm{padding:14px;border:1px solid var(--line-2);border-radius:24px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--surface);box-shadow:0 18px 50px var(--glow)}
+.dgm svg{display:block;width:100%;height:auto}
+.dgm text{font-family:var(--font-body)}
+.dgm .t1{font-family:var(--font-display);font-weight:700;font-size:15px;fill:var(--ink)}
+.dgm .t1.s{font-size:14.5px}
+.dgm .t2{font-size:12.5px;fill:var(--muted)}
+.dgm .lb{font-family:var(--font-mono);font-size:11.5px;fill:var(--muted)}
+.dgm .nb,.dgm .cb{fill:var(--surface-2);stroke:color-mix(in srgb,var(--c) 45%,var(--line-2));stroke-width:1.3}
+.dgm .nbar,.dgm .cbar{fill:var(--c)}
+.dgm .icb{fill:color-mix(in srgb,currentColor 15%,transparent);stroke:color-mix(in srgb,currentColor 45%,transparent)}
+.dgm .pill{fill:var(--surface-2);stroke:var(--line-2)}
+.dgm .panel{fill:color-mix(in srgb,var(--bg) 40%,transparent);stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:2 0}
+.dgm .ar{fill:none;stroke:var(--accent-text);stroke-width:2.2;stroke-linecap:round}
+.dgm .ar.flow{stroke-dasharray:7 6;animation:dgdash 1s linear infinite}
+.dgm .ar.rev{animation-direction:normal}
+.dgm .ar.dim{stroke-width:1.8;opacity:.8}
+.dgm .ahp{fill:var(--accent-text)}
+@keyframes dgdash{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion:reduce){.dgm .ar.flow{animation:none;stroke-dasharray:none}}
+@media (min-width:821px){.dgm{display:block}.diagram{display:none}}
+
+.dashpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dashpair img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:0 14px 36px var(--glow);display:block}
+.dashfig figcaption{margin-top:10px;text-align:center}
+@media (max-width:820px){.dashpair{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr)!important}}
+.dashone{display:block;width:100%;max-width:880px;margin-inline:auto;height:auto;border-radius:16px;border:1px solid var(--line-2);box-shadow:0 14px 36px var(--glow)}
+.dashfig{display:grid;gap:26px}
+.dshot{margin:0}
+.dshot img{display:block;width:100%;max-width:900px;margin-inline:auto;height:auto;border-radius:16px;border:1px solid var(--line-2);box-shadow:0 14px 36px var(--glow)}
+.dshot figcaption{max-width:900px;margin:12px auto 0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.dshot figcaption b{color:var(--ink)}
+
+
+.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgfx svg{position:absolute;left:0;width:100%;top:38%;height:260px}
+.bgfx path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ecg-base{stroke:rgba(232,163,61,.09);stroke-width:2}
+.ecg-pulse{stroke:#F0C179;stroke-width:2.5;opacity:.45;stroke-dasharray:70 930;stroke-dashoffset:70;filter:drop-shadow(0 0 6px rgba(232,163,61,.6))}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.glow.g1{width:420px;height:420px;left:-120px;top:20%;background:rgba(232,163,61,.16)}
+.glow.g2{width:460px;height:460px;right:-140px;top:-80px;background:rgba(52,211,153,.12)}
+@media (prefers-reduced-motion:no-preference){
+  .ecg-pulse{animation:ecgrun 7s linear infinite}
+  .glow.g1{animation:drift1 16s ease-in-out infinite alternate}
+  .glow.g2{animation:drift2 19s ease-in-out infinite alternate}
+}
+@keyframes ecgrun{from{stroke-dashoffset:70}to{stroke-dashoffset:-1000}}
+@keyframes drift1{to{transform:translate(160px,-50px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-180px,90px) scale(1.1)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .bar-fill{transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*.12s)}
+  .js .bars:not(.go) .bar-fill{width:0}
+  .js .ring .f{transition:stroke-dasharray 1.5s cubic-bezier(.2,.8,.2,1)}
+  .js .ring:not(.go) .f{stroke-dasharray:0 326.7}
+  .js .bar-val{transition:opacity .6s ease .5s}
+  .js .bars:not(.go) .bar-val{opacity:0}
+}
+
+/* intro layout */
+[hidden]{display:none!important}
+.about-p{max-width:40em;margin:0 0 6px;color:var(--muted)}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.stats.s3{grid-template-columns:minmax(0,1fr)}}
+#project .test-note{margin-top:16px}
+#project .cta-row{margin-top:22px}
+
+.trybar{background:color-mix(in srgb,var(--accent) 9%,var(--bg-2));border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));padding-block:14px}
+.tb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tb-lbl{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-right:4px}
+.trybar .btn{padding:11px 20px;font-size:.95rem}
+.trybar .test-note{margin:10px 0 0;font-size:.84rem;max-width:none}
+.trybar .repo-msg{margin:8px 0 0}
+
+/* intro hero */
+.hero.intro .hero-grid{grid-template-columns:minmax(0,1fr);max-width:46rem}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero.intro h1{font-size:clamp(2.5rem,5.8vw,4.5rem);line-height:1.04}
+.hero.intro h1 em{background:none;-webkit-text-fill-color:currentColor;color:var(--accent-text)}
+.lede{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:36em;margin:22px 0 28px}
+.ms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line-2);max-width:38em}
+.ms b{display:block;font-family:var(--font-display);font-size:1.05rem}
+.ms span{display:block;font-size:.84rem;color:var(--muted);margin-top:4px}
+.portrait{margin:0;justify-self:center;width:min(100%,340px)}
+.pframe{position:relative;aspect-ratio:4/5;border-radius:28px;border:1px solid var(--line-2);padding:10px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow)}
+.pframe::before{content:"";position:absolute;inset:10px;border-radius:20px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),linear-gradient(180deg,#1b2a4e,#0f1830)}
+.pframe .mono-mt{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(4.5rem,12vw,6.6rem);color:var(--wordmark);letter-spacing:.02em;padding-bottom:16%}
+.pframe svg{position:absolute;left:10px;right:10px;bottom:16%;width:calc(100% - 20px);height:60px}
+.pframe path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.portrait figcaption b{display:block;margin-top:14px;font-size:1rem}
+.portrait figcaption span{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.skills-row{margin-top:46px}
+@media (max-width:820px){.ms-row{gap:12px}.portrait{width:min(100%,280px);justify-self:start}}
+
+/* intro v2: chart-style header */
+.hero.intro2 .bgfx svg{display:none}
+.hero.intro2{padding-block:64px 56px}
+.folio{margin:0 0 22px;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero.intro2 h1.nm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(3rem,9vw,6.6rem);line-height:.98;letter-spacing:-.015em;color:var(--wordmark)}
+.role{margin:18px 0 0;font-family:var(--font-display);font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:600;color:var(--accent-text)}
+.stmt{max-width:34em;margin:14px 0 0;font-size:clamp(1.02rem,1.5vw,1.16rem);color:var(--muted)}
+.beats{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.beats li{margin:0;min-width:0;padding-right:14px}
+.beats svg{display:block;width:100%;height:44px;overflow:visible}
+.beats path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.beats .base{stroke:var(--line-2);stroke-width:1.5}
+.beats .beat{stroke:var(--accent);stroke-width:2.4}
+.beats b{display:block;margin-top:12px;font-family:var(--font-display);font-size:1.25rem;letter-spacing:-.01em}
+.beats span{display:block;margin-top:3px;font-size:.86rem;color:var(--muted);max-width:15em}
+.links{display:flex;flex-wrap:wrap;gap:12px 30px;margin:36px 0 0}
+.links a{color:var(--accent-text);font-weight:600;font-size:1.05rem;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);padding-bottom:3px}
+.links a:hover{color:var(--ink);border-color:var(--ink)}
+.skl{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.84rem;line-height:1.9;color:var(--muted);max-width:60em}
+.skl .k{margin-bottom:4px}
+.skl i{font-style:normal;color:var(--accent);padding-inline:6px}
+@media (prefers-reduced-motion:no-preference){
+  .beats .beat{stroke-dasharray:100;stroke-dashoffset:100;animation:beatdraw 1.2s ease forwards}
+  .beats li:nth-child(1) .beat{animation-delay:.2s}.beats li:nth-child(2) .beat{animation-delay:.6s}.beats li:nth-child(3) .beat{animation-delay:1s}.beats li:nth-child(4) .beat{animation-delay:1.4s}
+  @keyframes beatdraw{to{stroke-dashoffset:0}}
+}
+@media (max-width:820px){.beats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.hero.intro2{padding-block:44px}}
+
+/* intro v2: plain key facts */
+.beats{margin-top:46px;gap:0 28px}
+.beats li{position:relative;padding:18px 0 0;border-top:1px solid var(--line-2);padding-right:0}
+.beats li::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:3px;background:var(--accent);border-radius:2px}
+.beats b{margin-top:0}
+@media (max-width:820px){.beats{gap:26px 20px}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="bn" style="font-family:Georgia,'Times New Roman',serif;font-weight:700">Manusha Thatikonda</span></a>
+    <nav aria-label="Case study sections" id="nav"><a href="index.html">← Intro</a><a href="#pitch">Pitch</a><a href="#play">Try it</a><a href="#problem">Problem</a><a href="#why-now">Why now</a><a href="#build">Build</a><a href="#demo">Demo</a><a href="#proof">Testing</a><a href="#responsible-ai">Responsible AI</a><a href="#impact">Impact</a><a href="#about">Credits &amp; sources</a></nav>
+  </div>
+</header>
+
+<div class="trybar" id="tryit">
+  <div class="wrap">
+    <div class="tb-row">
+      <span class="tb-lbl">Try it now</span>
+      <a class="btn primary" href="https://orgfarm-6b0663963a-dev-ed.develop.my.site.com/coveragechecker/welcome" id="app-link" target="_blank" rel="noopener">Open the live Care Compass app</a>
+      <a class="btn" href="https://github.com/mthatikonda-lang/care-compass" id="repo-link" target="_blank" rel="noopener">View the code</a>
+    </div>
+    <p class="repo-msg" id="repo-status" role="status" aria-live="polite" hidden>Repository link is still a placeholder. Add your GitHub URL, or note that the repo is private and available on request.</p>
+    <p class="test-note"><button type="button" class="tt" id="show-cred" aria-expanded="false" aria-controls="cred-box">Show test login</button>
+        <span id="cred-box" hidden><br>Username: <code class="cred" id="cu">test.demo@mailsac.com.coveragechecker</code><br>Password: <code class="cred" id="cp">NewPassword#2026</code> <button type="button" class="tt copy" id="copy-cred">Copy</button></span><br>Or choose <b>Create an account</b> and sign up with made-up details.<br>The app runs on made-up patients only. No real health data is stored.</p>
+  </div>
+</div>
+
+
+
+<section class="hero" id="top">
+  
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="tags">
+          <span class="tag live">Case study</span>
+          <span class="tag">Salesforce</span>
+          <span class="tag">Rhode Island plans and doctors</span>
+          <span class="tag">MS Information Technology capstone · Clark University · Fall 2026</span>
+        </div>
+        <p class="byline"><b>Care Compass</b> · the full story: problem, build, proof, and what comes next</p>
+        <h1>What will this visit <em>cost me?</em></h1>
+        <p class="sub">Care Compass checks a medical bill against your insurance plan, finds a doctor, and shows the price before you book. Built on Salesforce.</p>
+        
+        
+        
+      </div>
+      <aside class="mock" aria-label="Example of the estimate screen (illustrative preview)">
+        <div class="row"><span>Specialist visit · BasicBlue Direct 2500/5000 (example)</span><span class="pill">In-network</span></div>
+        <div class="amt">$30.00</div>
+        <div class="small">illustrative preview · estimated cost after insurance</div>
+        <div class="bar" aria-hidden="true"><i class="a" style="width:18%"></i><i class="b" style="width:82%"></i></div>
+        <ul>
+          <li><span>Plan rule applied</span><span class="mono">Flat specialist copay</span></li>
+          <li><span>Network lookup</span><span class="mono">Doctor, then practice</span></li>
+          <li><span>Label on screen</span><span class="mono">Estimate, not final</span></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>90.5</b><span>mean SUS score, five testers working alone</span></div>
+      <div class="stat"><b>35</b><span>real plans loaded, each with a source note</span></div>
+      <div class="stat"><b>697</b><span>doctors and practices, with network status</span></div>
+      <div class="stat"><b>6</b><span>sample bills checked against plan rules</span></div>
+    </div>
+    <nav class="three" aria-label="What this page answers">
+      <a href="#build"><b>Can she build it?</b><span>Architecture, stack, tradeoffs</span></a>
+      <a href="#problem"><b>Does she know the problem?</b><span>Who gets hurt and what it costs</span></a>
+      <a href="#responsible-ai"><b>Is she careful with AI?</b><span>Where AI is used, and where it is not</span></a>
+    </nav>
+  </div>
+</section>
+<main>
+
+<section class="band alt" id="pitch">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>00</b>The pitch</div>
+      <h2>Know what you will owe, before and after the visit</h2>
+    </div>
+    <div class="grid2 rv" style="grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start">
+      <div class="prose">
+        <p>Care Compass helps patients understand their medical costs. A patient registers, adds their insurance plan, and can then do three things. They can paste an itemized bill and see, charge by charge, what the plan should cover and what they owe. They can describe a health concern, get matched to a specialty, and compare doctors by estimated cost and network status. And they can request an appointment on the website or over WhatsApp and get an email when the office replies.</p>
+        <p>It is for people who have insurance and still get surprised by bills. In the U.S., close to half of insured working-age adults were billed in one year for something they thought was covered (Commonwealth Fund, 2024). The app puts the plan rules, the doctor's network status, and a price on one screen.</p>
+        <p>I built all of it myself: the data model, Apex, Lightning Web Components, Flows, the WhatsApp channel, and the AI specialty matching. I loaded real Rhode Island plan rules, doctors, and Medicare-based prices, and I wrote down the source for each figure. Five people tested it without my help and gave it a mean System Usability Scale score of 90.5. Several said they would use it for a real bill, and a few said they would still check the final amount with their insurer first. That caution is fair, and I explain why below.</p>
+      </div>
+      <aside class="card">
+        <span class="k">At a glance</span>
+        <dl class="glance" style="margin:0">
+          <div><dt>Program</dt><dd>MS Information Technology, Clark University</dd></div>
+          <div><dt>Built</dt><dd>A Salesforce app for bill checking, doctor search, and cost estimates</dd></div>
+          <div><dt>For</dt><dd>Insured patients who get surprised by bills</dd></div>
+          <div><dt>Result</dt><dd>SUS 90.5 from five unassisted testers</dd></div>
+          <div><dt>My role</dt><dd>Solo builder: data, code, testing, and this page</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="play">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>01</b>Try it, no login</div>
+      <h2>Pick a plan and a service. See what you would pay.</h2>
+      <p class="lede">The same kind of rules the app uses: copay, deductible, coinsurance, out-of-pocket cap. <span class="small" style="display:block;margin-top:10px">Real 2026 Rhode Island plan rules and 2026 Medicare national prices. Brown's specialist copay uses its primary care copay, because its plan document lists no specialist copay.</span></p>
+    </div>
+    <div class="calc rv">
+      <div class="ctrl">
+        <div><label for="plan">Insurance plan</label>
+          <select id="plan">
+            <option value="plus1375">Neighborhood PLUS 1375/2750</option>
+            <option value="plus2650">Neighborhood PLUS 2650/5300</option>
+            <option value="primary4750">Neighborhood PRIMARY 4750/9500</option>
+            <option value="brown">Brown University SHIP</option>
+            <option value="vb6000">VantageBlue Direct 6000/12000</option>
+          </select></div>
+        <div><label for="svc">Service</label>
+          <select id="svc">
+            <option value="office">Primary care visit</option>
+            <option value="spec" selected>Specialist visit</option>
+            <option value="prev">Preventive visit / immunization</option>
+            <option value="lab">Blood panel</option>
+            <option value="xray">Chest X-ray</option>
+            <option value="mri">MRI, brain</option>
+            <option value="er">Emergency room (doctor's fee)</option>
+            <option value="proc">Colonoscopy (doctor's fee)</option>
+          </select></div>
+        <div><span class="lbl">Is the doctor in your network?</span>
+          <div class="seg" role="group" aria-label="Network status">
+            <button type="button" id="net-in" aria-pressed="true">In-network</button>
+            <button type="button" id="net-out" aria-pressed="false">Out-of-network</button>
+          </div></div>
+        <p class="small" style="margin:0">Like the app, this assumes you have paid nothing toward your deductible yet.</p>
+      </div>
+      <div class="receipt" aria-live="polite">
+        <div class="who"><span id="r-plan">Plan</span><span id="r-svc">Service</span></div>
+        <div class="big" id="r-pay">$0.00</div>
+        <div class="of" id="r-of">of a $0.00 price on file</div>
+        <div class="split" aria-hidden="true"><i class="you" id="r-you" style="width:0%"></i><i class="plan" id="r-planbar" style="width:0%"></i></div>
+        <div class="legend"><span><b id="r-you-t">$0</b> you pay (est.)</span><span><b id="r-plan-t">$0</b> plan pays (est.)</span></div>
+        <p class="why" id="r-why"></p>
+        <p class="fine">Prices are national, Medicare-based figures. Your real cost can differ. In the live app, a doctor with their own price row uses that price.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:64px" id="bill-decoder">Watch a bill get decoded</h3>
+    <p class="prose" style="margin-top:10px">Two sample bills from my test answer key, run one charge at a time. The patients are made up. The meter shows how much of the deductible each charge uses up.</p>
+    <div class="tabs" role="group" aria-label="Choose a sample bill">
+      <button type="button" id="tab-a" aria-pressed="true">Alex: a clinic visit with labs</button>
+      <button type="button" id="tab-b" aria-pressed="false">Casey: wrist and knee X-rays</button>
+    </div>
+    <div class="decode">
+      <div class="bill" aria-live="polite">
+        <div class="head"><span id="d-who">Patient</span><span id="d-plan">Plan</span></div>
+        <div id="d-lines"></div>
+        <div class="tot"><span>Total billed <span id="d-billed" class="mono"></span></span><span>You owe <span id="d-owed" class="owe mono"></span></span></div>
+      </div>
+      <div class="side">
+        <div><span class="k">Deductible used</span><div class="meter" aria-hidden="true"><i id="d-meter" style="width:0%"></i></div><div class="small mono" id="d-meter-t" style="margin-top:8px"></div></div>
+        <div class="stepbtns">
+          <button type="button" class="btn primary" id="d-next">Next charge →</button>
+          <button type="button" class="btn" id="d-all">Show all</button>
+          <button type="button" class="btn" id="d-reset">Start over</button>
+        </div>
+        <p class="small" id="d-note"></p>
+      </div>
+    </div>
+
+    <div class="wa" id="whatsapp">
+      <div>
+        <h3>Book over WhatsApp</h3>
+        <p class="prose" style="margin-top:10px">A registered patient can book without opening the website. The chat below plays through the flow. This is a real chat from my own test of the app, replayed step by step. The live channel only answers registered patients. Checking a bill over WhatsApp is planned for phase 2.</p>
+        <ol class="wa-steps" id="wa-steps">
+          <li data-s="1"><b>1</b><span>Sign up in the app and it messages you on WhatsApp. Tap "Book a doctor" or just say hi to chat with the bot. It asks which specialty you need.</span></li>
+          <li data-s="2"><b>2</b><span>Say what you need, in your own words. The app asks for your ZIP code, or SKIP.</span></li>
+          <li data-s="3"><b>3</b><span>Send your ZIP code and get the nearest matching doctors, with distances.</span></li>
+          <li data-s="4"><b>4</b><span>Reply with a number to pick a doctor, give a date, and get the estimated cost.</span></li>
+          <li data-s="5"><b>5</b><span>Reply YES. The app sends a booking summary, and the office gets a callback request.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="phone" role="img" aria-label="Animated example of booking a doctor visit over WhatsApp. Full text of the chat follows in the list.">
+          <div class="ph-head"><i><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 L37 8 V23 C37 33 30 40 20 44 C10 40 3 33 3 23 V8 Z" fill="#24335C" stroke="#E8A33D" stroke-width="3"/><path d="M7 24 H14 L17 15 L22 32 L26 21 L28 24 H33" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Care Compass</b><span>online</span></div></div>
+          <div class="chat" id="wa-chat" aria-live="off">
+            <div class="msg bot" data-s="1">Hi Alex,<br>your new Care Compass account is ready.<br>Please check alex@mailsac.com and complete your profile in the app.<small>5:47 PM</small></div>
+            <div class="msg bot" data-s="1">Hi Alex,<br>Your Care Compass profile is all set. How can I help you today?<span class="qr"><i class="g">Book a doctor</i></span><small>5:47 PM</small></div>
+            <div class="msg me" data-s="1">Book a doctor<small>5:48 PM</small></div>
+            <div class="msg bot" data-s="1">Welcome to Care Compass, Alex! How can I help you? Please tell me the speciality you are looking for.<small>5:48 PM</small></div>
+            <div class="msg me" data-s="2">Back ache<small>5:48 PM</small></div>
+            <div class="msg bot" data-s="2">Thanks. What is your ZIP code? I'll show the nearest doctors first. Reply with 5 digits (for example 02865), or SKIP to continue without it.<small>5:48 PM</small></div>
+            <div class="msg me" data-s="3">02904<small>5:48 PM</small></div>
+            <div class="msg bot" data-s="3">Here are the nearest doctors that could help:
+              <ol><li>Joseph Izzi Jr., MD — Orthopedics, North Providence (about 1.8 mi)</li><li>Andrew Evans, MD — Orthopedics, Providence (about 2.3 mi)</li><li>Arnold-Peter C. Weiss, MD — Orthopedics, Providence (about 2.3 mi)</li><li>Richard M. Terek, MD — Orthopedics, Providence (about 2.3 mi)</li><li>Christopher Got, MD — Orthopedics, Providence (about 2.3 mi)</li></ol>
+              Reply with a number to pick one.<br><br>For more options, log into the Care Compass app to see the full list.<small>5:48 PM</small></div>
+            <div class="msg me" data-s="4">2<small>5:48 PM</small></div>
+            <div class="msg bot" data-s="4">Got it. What date would you like to come in? (e.g. "MM/DD/YYYY")<small>5:49 PM</small></div>
+            <div class="msg me" data-s="4">12/2/2026<small>5:49 PM</small></div>
+            <div class="msg bot" data-s="4">Estimated cost: <em>$30.00</em>. Reply YES to confirm this booking, or NO to cancel.<small>5:49 PM</small></div>
+            <div class="msg me" data-s="5">YES<small>5:49 PM</small></div>
+            <div class="msg bot ok" data-s="5">You're all set — booked!<br><br>Doctor: Andrew Evans, MD<br>Office: University Orthopedics - Providence<br>Type of visit: Office Visit<br>Requested date: 12/2/2026<br>Estimated cost: $30.00<br><br>Callback request sent to the office.<small>5:49 PM</small></div>
+            <div class="msg me" data-s="5">Thanks<small>5:49 PM</small></div>
+            <div class="msg bot" data-s="5">You're welcome! Reply "hi" any time to book another visit.<small>5:49 PM</small></div>
+            <div class="typing" id="wa-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="wa-ctrl"><button type="button" class="btn" id="wa-replay">Replay</button><button type="button" class="btn" id="wa-all">Show full chat</button></div>
+        <p class="small" style="text-align:center;margin:10px 0 0">A real WhatsApp test chat with the app. Only the patient name and email were changed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="problem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>02</b>The problem worth solving</div>
+      <h2>People cannot see what they owe until the bill arrives</h2>
+    </div>
+    <div class="bignums rv">
+      <div class="bignum"><b>45%</b><p><em>of insured working-age adults</em> were billed in one year for a service they thought was covered (Commonwealth Fund, 2024).</p></div>
+      <div class="bignum"><b>$220B</b><p>owed in medical debt in the U.S. About 14 million adults owe over $1,000, and about 3 million owe over $10,000 (Rakshit et al., 2024).</p></div>
+      <div class="bignum"><b>54%</b><p>of people who did not dispute a bill <em>were unsure they had the right to.</em> Of those who did dispute, 38% got it reduced or removed (Commonwealth Fund, 2024).</p></div>
+      <div class="bignum"><b>82%</b><p>understand a deductible, yet many do not understand drug copays or out-of-pocket maximums (Employee Benefit Research Institute [EBRI], 2025).</p></div>
+    </div>
+    <div class="grid2 rv" style="margin-top:30px">
+      <div class="rule"><span class="k">Who</span>Insured patients, mostly working-age, who book by phone and learn the cost only after the visit.</div>
+      <div class="rule"><span class="k">What my own testers said</span>All five book a doctor by phone. None can get the cost from the office. Three call their insurer, one reads his own plan, and one has no way to find out.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why-now">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>03</b>Why now: market and AI</div>
+      <h2>Why now</h2>
+      <p class="lede">Hospitals are putting AI into billing first, and price rules are tightening. Little of it is built for the patient.</p>
+    </div>
+    <div class="card rv" style="padding:28px">
+      <div class="group-title">What providers and the market are doing</div>
+      <div class="bars" role="img" aria-label="Bar chart of AI adoption in revenue cycle and hospital price transparency compliance">
+        <div class="bar-row"><div class="bar-label">Healthcare organizations using AI or automation in the revenue cycle <i>(HFMA-FinThrive, fielded Oct–Nov 2024)</i></div><div class="bar-track"><div class="bar-fill m" style="--v:.63"></div><span class="bar-val">63%</span></div></div>
+        <div class="bar-row"><div class="bar-label">Health systems exploring, piloting, or using generative AI for the revenue cycle <i>(HFMA and AKASA, 2025)</i></div><div class="bar-track"><div class="bar-fill m" style="--v:.80"></div><span class="bar-val">80%</span></div></div>
+        <div class="bar-row"><div class="bar-label">Hospitals fully compliant with the federal price transparency rule <i>(2026 review of 2,000 hospitals)</i></div><div class="bar-track"><div class="bar-fill" style="--v:.49"></div><span class="bar-val">49%</span></div></div>
+        <div class="bar-row"><div class="bar-label">Hospitals posting dollar prices for at least half of their items <i>(360 of 2,000 reviewed, 2026)</i></div><div class="bar-track"><div class="bar-fill" style="--v:.18"></div><span class="bar-val">18%</span></div></div>
+      </div>
+      <p class="small" style="margin:0">Sources: Pennic (2025); Healthcare Financial Management Association [HFMA] (2025); Pifer Parduhn (2026).</p>
+    </div>
+    <div class="grid3 rv" style="margin-top:20px">
+      <div class="card"><span class="k">Existing solutions and gaps</span><p>Hospitals must post prices, but about half still do not fully comply, and the files are written for machines (Pifer Parduhn, 2026). A patient cannot turn a hospital price file and a plan document into a personal number.</p></div>
+      <div class="card"><span class="k">How AI is changing the field</span><p>Providers are adopting AI for billing and claims. Half of leaders in one survey named data privacy and security as the biggest barrier (Experian Health, n.d.), and 51% in another did (Smarter Technologies, 2025). Most of it serves the provider side. I aimed at the patient side, and I kept AI away from the money math.</p></div>
+      <div class="card"><span class="k">The job market</span><p>Salesforce Ben reported that Health Cloud demand grew 110% worldwide in 2026 and 278% in North America, while Sales, Service, and Marketing Cloud roles fell (Salesforce Ben, 2026). Healthcare is where Salesforce hiring is growing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="build">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>04</b>How I built it</div>
+      <h2>How I built it</h2>
+      <p class="lede">Patients use the website or WhatsApp. Both call the same Apex and Flow logic, which reads from the same data.</p>
+    </div>
+
+    <div class="dgm rv"><svg viewBox="0 0 1000 650" role="img" aria-label="Architecture diagram: the patient uses the website or WhatsApp, both call the same Apex and Flow logic, which uses four tools (AI specialty match, care finder, cost estimate, bill checker), reads and saves Salesforce data, and sends emails and WhatsApp replies back to the patient.">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" class="ahp"/></marker></defs>
+<g style="color:var(--c-ch)"><circle cx="62" cy="261" r="38" class="icb" stroke-width="1.5"/><g transform="translate(46 245) scale(1.3333333333333333)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></g>
+<rect x="12" y="313" width="100" height="28" rx="14" class="pill"/><text x="62" y="332" class="t1 s" text-anchor="middle">Patient</text>
+<g class="sn" style="--c:var(--c-ch)"><rect x="172" y="199" width="200" height="124" rx="16" class="nb"/><rect x="186" y="199" width="172" height="3" rx="1.5" class="nbar"/><g style="color:var(--c-ch)"><rect x="188" y="221" width="40" height="40" rx="11" class="icb"/><g transform="translate(197 230) scale(0.9166666666666666)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5M9.5 14v4"/><rect x="17" y="8" width="4" height="9" rx="1.2"/></g></g><text x="240" y="237" class="t1">Patient channels</text><text x="240" y="257" class="t2">Experience Cloud site</text><text x="240" y="274" class="t2">WhatsApp chat</text></g>
+<g class="sn" style="--c:var(--c-lg)"><rect x="440" y="199" width="200" height="124" rx="16" class="nb"/><rect x="454" y="199" width="172" height="3" rx="1.5" class="nbar"/><g style="color:var(--c-lg)"><rect x="456" y="221" width="40" height="40" rx="11" class="icb"/><g transform="translate(465 230) scale(0.9166666666666666)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></g></g><text x="508" y="237" class="t1">Apex + Flow</text><text x="508" y="257" class="t2">One set of rules</text><text x="508" y="274" class="t2">for both channels</text></g>
+<g class="sn" style="--c:var(--c-of)"><rect x="395" y="26" width="290" height="104" rx="16" class="nb"/><rect x="409" y="26" width="262" height="3" rx="1.5" class="nbar"/><g style="color:var(--c-of)"><rect x="411" y="48" width="40" height="40" rx="11" class="icb"/><g transform="translate(420 57) scale(0.9166666666666666)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></g><text x="463" y="64" class="t1">Notifications</text><text x="463" y="84" class="t2">Callback email to the office</text><text x="463" y="101" class="t2">Confirmation + reminder</text><text x="463" y="118" class="t2">WhatsApp replies</text></g>
+<rect x="712" y="26" width="278" height="470" rx="20" class="panel"/>
+<text x="851" y="58" text-anchor="middle" class="t1" style="font-size:18px">Tools</text>
+<g style="--c:var(--c-ai)"><rect x="730" y="76" width="244" height="88" rx="12" class="cb"/><rect x="730" y="88" width="4" height="64" rx="2" class="cbar"/><text x="750" y="103" class="t1 s">AI specialty match</text><text x="750" y="123" class="t2">Prompt Builder turns plain words</text><text x="750" y="139" class="t2">into a specialty. Keyword rules</text><text x="750" y="155" class="t2">take over if AI is off.</text></g>
+<g style="--c:var(--c-ch)"><rect x="730" y="176" width="244" height="88" rx="12" class="cb"/><rect x="730" y="188" width="4" height="64" rx="2" class="cbar"/><text x="750" y="203" class="t1 s">Care finder</text><text x="750" y="223" class="t2">Apex returns the nearest matching</text><text x="750" y="239" class="t2">doctors for the patient's ZIP,</text><text x="750" y="255" class="t2">with distances.</text></g>
+<g style="--c:var(--c-lg)"><rect x="730" y="276" width="244" height="88" rx="12" class="cb"/><rect x="730" y="288" width="4" height="64" rx="2" class="cbar"/><text x="750" y="303" class="t1 s">Cost estimate</text><text x="750" y="323" class="t2">Flow + Apex apply plan rules,</text><text x="750" y="339" class="t2">prices and network status.</text><text x="750" y="355" class="t2">The model never sets a price.</text></g>
+<g style="--c:var(--c-da)"><rect x="730" y="376" width="244" height="88" rx="12" class="cb"/><rect x="730" y="388" width="4" height="64" rx="2" class="cbar"/><text x="750" y="403" class="t1 s">Bill checker</text><text x="750" y="423" class="t2">Apex parses a bill and checks</text><text x="750" y="439" class="t2">each charge against the</text><text x="750" y="455" class="t2">patient's coverage.</text></g>
+<g style="--c:var(--c-da)"><rect x="172" y="540" width="818" height="92" rx="16" class="nb"/><rect x="186" y="540" width="790" height="3" rx="1.5" class="nbar"/>
+<g style="color:var(--c-da)"><rect x="188" y="564" width="44" height="44" rx="12" class="icb"/><g transform="translate(199 575) scale(0.9166666666666666)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g></g>
+<text x="246" y="592" class="t1" style="font-size:17px">Salesforce data</text>
+<text x="450" y="575" class="t2">Patient · Insurance Plan · Coverage Rule</text>
+<text x="450" y="597" class="t2">Price Benchmark · Doctor Price (CMS)</text>
+<text x="730" y="575" class="t2">Doctor Network Status (Big Object)</text>
+<text x="730" y="597" class="t2">Bills · Charges · Appointments</text></g>
+<path d="M112 247 H168" class="ar flow" marker-end="url(#ah)"/><path d="M168 275 H112" class="ar flow rev" marker-end="url(#ah)"/>
+<text x="140" y="223" text-anchor="middle" class="lb">Chats,</text><text x="140" y="237" text-anchor="middle" class="lb">taps</text>
+<path d="M376 261 H436" class="ar flow" marker-end="url(#ah)"/><text x="406" y="235" text-anchor="middle" class="lb">Same</text><text x="406" y="249" text-anchor="middle" class="lb">logic</text>
+<path d="M644 261 H708" class="ar flow" marker-end="url(#ah)"/><text x="676" y="235" text-anchor="middle" class="lb">Calls</text><text x="676" y="249" text-anchor="middle" class="lb">tools</text>
+<path d="M540 195 V134" class="ar flow rev" marker-end="url(#ah)"/><text x="554" y="168" class="lb">Sends</text>
+<path d="M540 327 V536" class="ar flow" marker-end="url(#ah)"/><text x="554" y="436" class="lb">Reads and saves</text>
+<path d="M851 500 V536" class="ar flow" marker-end="url(#ah)"/><text x="826" y="524" text-anchor="end" class="lb">Tools read rules and prices</text>
+<path d="M391 78 C 220 78, 62 120, 62 217" class="ar flow dim" marker-end="url(#ah)"/><text x="226" y="68" class="lb">Patient hears back</text>
+</svg></div>
+    <div class="diagram rv" role="img" aria-label="Architecture diagram: patient channels call the logic layer, which reads the data layer, asks an AI service to match a specialty, and sends emails to the office and patient">
+      <div class="node n-ai ai"><div class="nh"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></i><div><span class="kick">AI service</span><h4>One job only</h4></div></div><ul><li>A Prompt Builder template turns "motions" or "knee hurts on stairs" into a specialty</li><li>Called over REST through a Named Credential</li><li>Keyword rules take over if AI is off or fails</li></ul></div>
+      <div class="cn v c-v1"><svg viewBox="0 0 12 56" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="8" x2="6" y2="46" stroke="currentColor" stroke-width="1.6" class="dash"/><path d="M1.5 10 L6 1 L10.5 10 Z" fill="currentColor"/><path d="M1.5 46 L6 55 L10.5 46 Z" fill="currentColor"/></svg><span>free text in,<br>specialty out</span></div>
+      <div class="node n-ch"><div class="nh"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5M9.5 14v4"/><rect x="17" y="8" width="4" height="9" rx="1.2"/></svg></i><div><span class="kick">Presentation</span><h4>Patient channels</h4></div></div><ul><li>Experience Cloud site</li><li>LWC: registration, find care, check a bill, dashboard</li><li>WhatsApp (Meta Cloud API webhook)</li></ul></div>
+      <div class="cn h c-h1"><span>calls</span><svg viewBox="0 0 72 12" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="6" x2="62" y2="6" stroke="currentColor" stroke-width="1.6"/><path d="M60 1.5 L70 6 L60 10.5 Z" fill="currentColor"/></svg></div>
+      <div class="node n-lg"><div class="nh"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></i><div><span class="kick">Business logic</span><h4>Logic</h4></div></div><ul><li>Apex controllers: care finder, estimate, bill parser</li><li>Record-triggered Flow: cost estimate</li><li>Platform event + Queueable for WhatsApp</li></ul></div>
+      <div class="cn h c-h2"><span>reads</span><svg viewBox="0 0 72 12" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="6" x2="62" y2="6" stroke="currentColor" stroke-width="1.6"/><path d="M60 1.5 L70 6 L60 10.5 Z" fill="currentColor"/></svg></div>
+      <div class="node n-da"><div class="nh"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></i><div><span class="kick">Data</span><h4>Salesforce objects</h4></div></div><ul><li>Patient, Insurance Plan, Coverage Rule</li><li>Price Benchmark, Doctor Price (CMS)</li><li>Doctor Network Status (Big Object)</li><li>Bills, Charges, Appointments</li></ul></div>
+      <div class="cn v c-v2"><svg viewBox="0 0 12 56" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="46" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 46 L6 55 L10.5 46 Z" fill="currentColor"/></svg><span>sends</span></div>
+      <div class="node n-of"><div class="nh"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><span class="kick">Notifications</span><h4>Out to the office</h4></div></div><ul><li>Callback request email to the provider</li><li>Confirmation and day-before reminder emails to the patient</li><li>Errors logged through a platform event</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:12px">The cost math runs in Flow and Apex. The model never produces a dollar amount.</p>
+
+    <h3 style="margin-top:40px">System architecture</h3>
+    <div class="layers rv">
+      <div class="layer" style="--c:var(--c-ch)"><h4>Frontend</h4><ul>
+        <li><b>Experience Cloud</b><span>The public patient site.</span></li>
+        <li><b>Lightning Web Components</b><span>Registration, find care, check a bill and dashboard screens.</span></li></ul></div>
+      <div class="layer" style="--c:var(--c-of)"><h4>Messaging</h4><ul>
+        <li><b>WhatsApp Cloud API</b><span>Meta webhook that receives patient chats.</span></li>
+        <li><b>Platform events + Queueable Apex</b><span>Send WhatsApp replies in the background.</span></li></ul></div>
+      <div class="layer" style="--c:var(--c-lg)"><h4>Logic</h4><ul>
+        <li><b>Apex controllers + tests</b><span>Care finder, estimate and bill parser.</span></li>
+        <li><b>Flow Builder</b><span>Record-triggered cost estimate.</span></li></ul></div>
+      <div class="layer" style="--c:var(--c-ai)"><h4>AI</h4><ul>
+        <li><b>Prompt Builder</b><span>Turns plain words into a specialty. Nothing else.</span></li>
+        <li><b>Named Credentials</b><span>Secure REST call to the model.</span></li></ul></div>
+      <div class="layer" style="--c:var(--c-da)"><h4>Data</h4><ul>
+        <li><b>Custom objects</b><span>Patient, Insurance Plan, Coverage Rule, Price Benchmark, Doctor Price, Bills, Charges, Appointments.</span></li>
+        <li><b>Big Object</b><span>Doctor network status by plan.</span></li></ul></div>
+      <div class="layer" style="--c:var(--accent)"><h4>Delivery</h4><ul>
+        <li><b>SFDX</b><span>Source-driven development and deployment.</span></li></ul></div>
+    </div>
+
+    <div class="grid2 rv" style="margin-top:36px;grid-template-columns:minmax(0,1fr)">
+      <div class="cell">
+        <h3>Real data behind it</h3>
+        <p class="prose" style="margin-top:10px">Every plan, rule, and price traces to a source file I kept. Where I could not confirm a figure, the data says so.</p>
+        <ul class="chips"><li>35 plans</li><li>697 doctors and practices</li><li>987 doctor-price rows (CMS)</li><li>about 17,800 network rows</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Decisions and tradeoffs</h3>
+    <div class="grid3 rv" style="margin-top:18px">
+      <div class="card"><span class="k">Rules, not AI</span><p>A bill number has to come out the same every time and be explainable line by line.</p><p class="small">Cost: every new plan type needs a rule row.</p></div>
+      <div class="card"><span class="k">Big Object for network status</span><p>The Developer Edition has a 5 MB data limit, and doctor-by-plan pairs run into the thousands.</p><p class="small">Cost: queries must filter on the index in order, so I read it through an Apex invocable.</p></div>
+      <div class="card"><span class="k">Three-tier network lookup</span><p>Doctor, then practice, then out-of-network default. It copies how surprise bills happen.</p><p class="small">Cost: many out-of-network rows are a default after a directory miss. The data labels them that way.</p></div>
+      <div class="card"><span class="k">Medicare-based doctor prices</span><p>It was the only real per-doctor price data I could get. Out-of-network doctors use their billed charge.</p><p class="small">Cost: commercial plans usually pay more, so every number is labeled an estimate.</p></div>
+      <div class="card"><span class="k">Callback email, not a booking</span><p>I had no real availability data.</p><p class="small">Cost: patients wait for the office to reply.</p></div>
+      <div class="card"><span class="k">Deductible assumed unmet</span><p>The app has no live insurer account feed. The out-of-pocket maximum is shared across a patient's bills.</p><p class="small">Cost: an estimate can run higher than the true amount owed.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">Screens</h3>
+    <div class="dashfig rv" style="margin:18px 0 0">
+      <figure class="dshot">
+        <img src="findcare.jpg" width="1200" height="623" loading="lazy" alt="Find care screen: the patient describes the issue in their own words, optionally picks an area and ZIP code, and taps Find a doctor. A four-step guide runs across the top.">
+        <figcaption><b>Find care.</b> The patient describes the issue in plain words. The app matches a specialty, then moves through four steps: describe, pick a doctor, see the estimate, request a callback.</figcaption>
+      </figure>
+      <figure class="dshot">
+        <img src="billresult.jpg" width="1200" height="623" loading="lazy" alt="Check a bill result: estimated amount to pay of $1,235 on a $1,700 bill, charges grouped by category, a flagged charge with a Get dispute letter button, and an estimate disclaimer.">
+        <figcaption><b>Check a bill: the result.</b> Charges grouped by category, the estimated amount owed, a flag on a charge priced above the typical rate with a dispute letter, and a note that it is an estimate, not a final bill.</figcaption>
+      </figure>
+      <figure class="dshot">
+        <img src="dashboard.jpg" width="1200" height="661" loading="lazy" alt="My Dashboard: greeting with the patient's plan, bills checked, flagged charges, billed amount to review, out-of-pocket progress, billed versus covered, appointments, and request history.">
+        <figcaption><b>My Dashboard.</b> Plan, bills checked, flagged charges, out-of-pocket progress, billed versus covered, appointments, and request history. Made-up test data, patient name hidden.</figcaption>
+      </figure>
+    </div>
+    
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>05</b>See it in action</div>
+      <h2>See it in action</h2>
+    </div>
+    <div class="grid2 rv" style="align-items:start">
+      <div class="cell">
+        <div id="demo-video"><video class="vplayer" controls playsinline preload="metadata" aria-label="Care Compass demo video, narrated with an AI voice, captions on screen"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="small" style="margin:10px 0 0">Narrated with an AI voice, with captions on screen. Having trouble? <a href="https://clarkuedu-my.sharepoint.com/:v:/g/personal/mthatikonda_clarku_edu/IQB2b0RlmJtKS62MybyrBu1xASs_ZCQdWak5eXhdonUEpWI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=PzXBHE" target="_blank" rel="noopener">Open it on SharePoint</a>.</p></div>
+      </div>
+      <div class="cell">
+        <h3>What the video shows</h3>
+        <ol class="shotlist" style="margin-top:12px">
+          <li><span class="t">0:03</span><span>The home page and how it works.</span></li>
+          <li><span class="t">0:31</span><span>Log in with a made-up demo account and add an insurance plan.</span></li>
+          <li><span class="t">1:05</span><span>Find a doctor: describe the problem in plain words and the app picks a specialty.</span></li>
+          <li><span class="t">1:24</span><span>The estimate: $30, in network, then a callback request to the office.</span></li>
+          <li><span class="t">1:39</span><span>Check a bill: upload an emergency room bill and see each charge compared with the plan.</span></li>
+          <li><span class="t">1:45</span><span>Three charges flagged as above the typical rate, with a dispute letter and phone script.</span></li>
+          <li><span class="t">1:55</span><span>The total owed, and a plain note that every price is an estimate for Rhode Island plans only.</span></li>
+        </ol>
+        <p class="small" style="margin-top:14px">Want to try a bill yourself? <a href="#bill-decoder">Decode a sample bill</a> in the Try it section.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band alt" id="proof">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>06</b>Proof it works</div>
+      <h2>Proof it works</h2>
+    </div>
+    <div class="grid2 rv" style="align-items:start">
+      <div class="cell">
+        <h3>How I tested</h3>
+        <ul class="checks" style="margin-top:14px">
+          <li><span><b>Math.</b> I wrote an answer key for six sample bills across different plan types and checked each result against that plan's rules in Salesforce.</span></li>
+          <li><span><b>Published copays.</b> Estimates matched a $10 primary care copay, a $15 primary care copay, and a $50 specialist copay from plan documents.</span></li>
+          <li><span><b>Edge cases.</b> A copay larger than the charge, a line with no billing code, a medical bill run against a dental plan, and a deductible used up partway through a bill.</span></li>
+          <li><span><b>People.</b> Five people outside my class registered on their own, got a made-up insurance card and a sample bill, and worked alone. I did not watch. Each filled out a System Usability Scale (SUS) form and sent written comments.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">SUS by tester, out of 100</span>
+        <div class="ring" role="img" aria-label="Mean SUS score 90.5 out of 100">
+          <svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="f" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="295.7 326.7"/></svg>
+          <div><b>90.5</b><span>MEAN SUS</span></div>
+        </div>
+        <div class="bars" role="img" aria-label="SUS score per tester" style="gap:10px">
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="--v:.90"></div><span class="bar-val">T1 · 90</span></div></div>
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="--v:.95"></div><span class="bar-val">T2 · 95</span></div></div>
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="--v:.95"></div><span class="bar-val">T3 · 95</span></div></div>
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="--v:.875"></div><span class="bar-val">T4 · 87.5</span></div></div>
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="--v:.85"></div><span class="bar-val">T5 · 85</span></div></div>
+        </div>
+        <p class="small" style="margin:10px 0 0">Recommend score 9.4 out of 10. One tester probably misread a single SUS item, which would raise the mean to 92.5.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">Ease of each task, 1 to 5</h3>
+    <div class="bars rv" role="img" aria-label="Mean ease rating per task" style="margin-top:18px">
+      <div class="bar-row"><div class="bar-label">Find a doctor</div><div class="bar-track"><div class="bar-fill g" style="--v:.80"></div><span class="bar-val">4.0</span></div></div>
+      <div class="bar-row"><div class="bar-label">See the cost of a visit</div><div class="bar-track"><div class="bar-fill g" style="--v:.84"></div><span class="bar-val">4.2</span></div></div>
+      <div class="bar-row"><div class="bar-label">Check a bill</div><div class="bar-track"><div class="bar-fill g" style="--v:.76"></div><span class="bar-val">3.8</span></div></div>
+      <div class="bar-row"><div class="bar-label">Book through WhatsApp <i>(four testers tried it)</i></div><div class="bar-track"><div class="bar-fill g" style="--v:.75"></div><span class="bar-val">3.75</span></div></div>
+      <div class="bar-row"><div class="bar-label">Find the request on My Dashboard</div><div class="bar-track"><div class="bar-fill g" style="--v:.84"></div><span class="bar-val">4.2</span></div></div>
+    </div>
+    <p class="prose">Testers gave 4.8 out of 5 for "I understood how much I would pay" and 4.4 for "I trust the cost shown." Knowing in-network versus out-of-network scored lowest at 4.0.</p>
+    <div class="callout"><b>Read these numbers with care.</b> Five people is a small group, and most were friends, family, or neighbors. One tester rated every task 1 or 2 and still gave a high SUS score. His written notes explain it: a heart concern returned cancer doctors, and he got no confirmation after submitting. Another tester ran about 20 minutes and tried bad inputs on purpose, so her session was closer to QA than to a typical patient. Several testers said they would check the final amount with their insurer before paying a real bill.</div>
+
+    <h3 style="margin-top:44px">What I changed because of testers</h3>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>What testers said</th><th>What I did</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Nonsense or empty searches listed unrelated doctors</td><td>Fixed the fallback so bad input no longer returns an unrelated list.</td><td>Fixed, retested</td></tr>
+        <tr><td>No confirmation after a request</td><td>Added an email when the request is sent, one when the date is confirmed, and a reminder the day before.</td><td>Reminder tested</td></tr>
+        <tr><td>Unclear who pays what on a bill</td><td>Added a downloadable summary with insurance and patient shares, tap-to-explain icons on insurance terms, and a ready-to-copy dispute letter for flagged charges.</td><td>Built</td></tr>
+        <tr><td>Two different prices confused testers</td><td>Replaced them with one "Est." price and a tooltip that says where it comes from.</td><td>Built</td></tr>
+        <tr><td>Booking the same doctor twice by accident</td><td>Added a notice on the estimate screen when a request with that doctor is already open.</td><td>Built, tested on the site</td></tr>
+        <tr><td>Re-checking a bill gave $0.00, and totals ignored earlier bills</td><td>Bills are keyed by bill number, and the out-of-pocket maximum is shared across a patient's bills.</td><td>Built</td></tr>
+        <tr><td>No back control, unreadable login</td><td>Added a Back pill and redesigned the login, password reset, and registration pages.</td><td>Built</td></tr>
+        <tr><td>Future dates accepted, no PDF or photo upload, no unsaved-change warnings</td><td>Reported by two or three testers each.</td><td>On the roadmap</td></tr>
+      </tbody>
+    </table></div>
+    <p class="prose" style="margin-top:16px"><b>Retest.</b> After these changes, all five testers tried the app again. They said they really liked it.</p>
+  </div>
+</section>
+
+<section class="band" id="responsible-ai">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>07</b>Responsible AI</div>
+      <h2>Responsible AI</h2>
+      <p class="lede">I used AI where a wrong answer is cheap to catch, and kept it out of the part that touches money.</p>
+    </div>
+    <div class="grid2 rv">
+      <div class="card risk"><span class="k">AI invents a cost</span><p>It cannot. The model only maps a patient's words to a specialty. Estimates come from Flow and Apex rules, so the same input gives the same answer.</p></div>
+      <div class="card risk"><span class="k">Wrong specialty</span><p>The match is a suggestion the patient can change, and keyword rules run when AI is off or fails. A heart concern returning cancer doctors was one tester's biggest complaint, so I treat match quality as an open risk.</p></div>
+      <div class="card risk"><span class="k">Emergencies</span><p>Chest pain, stroke signs, overdose, and trouble breathing trigger an emergency notice. The planned chat assistant answers symptoms with a 911 message and no medical advice.</p></div>
+      <div class="card risk"><span class="k">Overstating certainty</span><p>Every number is labeled an estimate. A network status that came from a directory miss is stored as a default and never shown as confirmed. Medicare-based prices can understate what commercial plans pay, and the app says so.</p></div>
+      <div class="card risk"><span class="k">Bias and coverage gaps</span><p>The data covers Rhode Island only. Some figures come from lower-confidence sources, and the Delta Dental rules are placeholders. My testers were a small personal network. I list these as limits and not as fixed problems.</p></div>
+      <div class="card risk"><span class="k">Privacy and security</span><p>All patients are made up. AI calls go through Salesforce's Trust Layer, which grounds prompts in data the user may already see and describes zero retention with outside model providers (Salesforce, n.d.). Masking does not currently apply to agent traffic, so the planned assistant gets no patient records. I have not run a formal security review of the custom login pages.</p></div>
+    </div>
+    <p class="prose" style="margin-top:26px"><b>Standards I followed.</b> I used the NIST AI Risk Management Framework (National Institute of Standards and Technology [NIST], 2023) and its Generative AI Profile (NIST, 2024) as a checklist for confabulation, privacy, and human oversight. The app uses no real patient data, so I make no claim of HIPAA compliance. A real deployment would need that review, plus a legal review of the Terms and Privacy pages I wrote.</p>
+  </div>
+</section>
+
+<section class="band alt" id="impact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>08</b>Business impact and what's next</div>
+      <h2>Business impact and what's next</h2>
+    </div>
+    <div class="grid3 rv">
+      <div class="rule"><span class="k">Value</span>For patients, a cost before the visit and a second look at the bill afterward. For a clinic, benefits team, or payer, a front door for the "what will I owe?" call. I expect fewer of those calls and fewer unopened bills. I have not measured either.</div>
+      <div class="rule"><span class="k">Cost</span>I built on a free Developer Edition. A real rollout needs Experience Cloud, WhatsApp messaging, and AI usage licensing sized to the number of patients. I have not priced these.</div>
+      <div class="rule"><span class="k">Adoption path</span>Start with one clinic or one employer's plans. Load that group's rules and doctors, run it beside the phone line for a quarter, and compare call volume and patient surprise.</div>
+    </div>
+    <div class="grid2 rv" style="margin-top:38px">
+      <div class="card">
+        <h3>Current limits</h3>
+        <ul style="margin-top:12px">
+          <li>Prices are Medicare-based, and commercial rates are higher.</li>
+          <li>For some plans the $15 primary care copay applies only at a medical home, and the app does not check that.</li>
+          <li>The deductible is assumed unmet at the start of every bill.</li>
+          <li>Network status for the four Medicare plans was copied from the BCBSRI commercial network.</li>
+          <li>Facility fees for ER and surgery are not included.</li>
+          <li>Rhode Island only. No payments.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Phase 2, after going live</h3>
+        <ul style="margin-top:12px">
+          <li>Expand beyond Rhode Island to more states.</li>
+          <li>A provider interface, so offices see and answer requests in the app.</li>
+          <li>Integrate with insurers for live eligibility and real contracted rates, in place of Medicare-based prices.</li>
+          <li>Real-time appointment availability, so a patient books a slot instead of waiting for a callback.</li>
+          <li>Pull plan, doctor, and price data through live integrations instead of storing copies.</li>
+          <li>Check a bill over WhatsApp. Today WhatsApp only books a doctor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+</main>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><b>09</b>About me and this project</div>
+      <h2>What I learned, who helped, and where the facts came from</h2>
+    </div>
+    <div class="card prose">
+        
+        <p>This project started with a bill. Recently I got a hospital bill I did not expect, and I spent days calling my insurer back and forth to understand it. I also asked an AI assistant. It gave me several different answers and told me to confirm with my insurer, so I still could not trust it. That left me with one question: why does nobody know what a visit costs until the bill shows up?</p>
+        <p>My first version used sample data. It worked, but I wasn't comfortable showing numbers I made up. So I spent weeks loading real plan rules, doctors, and prices, and writing down where each figure came from. That slowed me down, and it was the best decision I made.</p>
+        <p>The hardest part was deciding where not to use AI. After my own experience, I kept it away from the money. Cost math lives in Flow and Apex, so the same input always gives the same answer. AI only matches a person's words to a specialty, and keyword rules cover it when AI is off.</p>
+        <p>Testing taught me more than building. I didn't watch my testers, and they found things I would never have tried: a future bill date accepted, a heart concern returning cancer doctors. Next time I would write the test plan earlier and validate every date and ID field from day one.</p>
+      </div>
+
+    <h3 style="margin-top:40px">Credits</h3>
+    <ul style="margin-top:12px">
+      <li>The five volunteers who tested the app.</li>
+      <li>Plan data from the public documents of Blue Cross &amp; Blue Shield of Rhode Island, Neighborhood Health Plan of Rhode Island, UnitedHealthcare Community Plan, Tufts Health Plan, Brown University's student plan, and HealthSource RI, plus a Cigna employer plan sheet. Doctor network status from carrier directories and practice websites. Price data from the Centers for Medicare &amp; Medicaid Services.</li>
+      <li>Fonts: Bricolage Grotesque, Schibsted Grotesk, and IBM Plex Mono through Google Fonts (SIL Open Font License).</li>
+    </ul>
+
+    <h3 style="margin-top:30px">AI use disclosure</h3>
+    <ul style="margin-top:12px">
+      <li><b>Salesforce Prompt Builder (in the app):</b> matches a patient's words to a specialty. It never produces a cost.</li>
+      <li><b>Kokoro text-to-speech model, for the demo video:</b> generated the narration voice.</li>
+      <li><b>Claude (Anthropic), while building:</b> helped write and debug Apex, LWC, and Flow build guides, and ran searches and lookups to find and cross-check plan, doctor, and price data.</li>
+      <li><b>Gemini (Google), for graphics and design:</b> helped with graphics and page design ideas. I chose what to use and edited it, and Claude built the final page.</li>
+    </ul>
+
+    <h3 style="margin-top:30px" id="sources">Sources</h3>
+    <ol class="sources">
+      <li>Centers for Medicare &amp; Medicaid Services. (n.d.). <i>Medicare physician &amp; other practitioners – by provider and service</i> [Data set]. <a href="https://data.cms.gov/provider-summary-by-type-of-provider/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service" target="_blank" rel="noopener noreferrer">https://data.cms.gov/provider-summary-by-type-of-provider/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service</a></li>
+      <li>Commonwealth Fund. (2024, August 1). <i>New research: Insured, working-age Americans face widespread medical billing errors; coverage denials for doctor-recommended care</i> [Press release]. <a href="https://www.commonwealthfund.org/press-release/2024/new-research-insured-working-age-americans-face-widespread-medical-billing" target="_blank" rel="noopener noreferrer">https://www.commonwealthfund.org/press-release/2024/new-research-insured-working-age-americans-face-widespread-medical-billing</a></li>
+      <li>Employee Benefit Research Institute. (2025, July 10). <i>Health plan knowledge is often lacking</i> (EBRI Fast Facts). <a href="https://www.ebri.org/content/health-plan-knowledge-is-often-lacking" target="_blank" rel="noopener noreferrer">https://www.ebri.org/content/health-plan-knowledge-is-often-lacking</a></li>
+      <li>Experian Health. (2026, January 26). <i>AI in healthcare RCM: 2026 opportunities and insights</i>. <a href="https://www.experian.com/blogs/healthcare/rcm-and-ai/" target="_blank" rel="noopener noreferrer">https://www.experian.com/blogs/healthcare/rcm-and-ai/</a></li>
+      <li>Healthcare Financial Management Association. (2025, May 30). <i>Most healthcare organizations are adopting AI in the revenue cycle: HFMA poll</i>. <a href="https://hfma.org/technology/most-healthcare-organizations-are-adopting-ai-in-the-revenue-cycle-hfma-poll" target="_blank" rel="noopener noreferrer">https://hfma.org/technology/most-healthcare-organizations-are-adopting-ai-in-the-revenue-cycle-hfma-poll</a></li>
+      <li>HealthSource RI. (2026). <i>2026 open enrollment individual and family plan comparison</i>. <a href="https://healthsourceri.com/wp-content/uploads/OE2026-IF_English_Web_Final.pdf" target="_blank" rel="noopener noreferrer">https://healthsourceri.com/wp-content/uploads/OE2026-IF_English_Web_Final.pdf</a></li>
+      <li>National Institute of Standards and Technology. (2023). <i>Artificial intelligence risk management framework (AI RMF 1.0)</i> (NIST AI 100-1). <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">https://www.nist.gov/itl/ai-risk-management-framework</a></li>
+      <li>National Institute of Standards and Technology. (2024). <i>Artificial intelligence risk management framework: Generative artificial intelligence profile</i> (NIST AI 600-1). <a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.AI.600-1</a></li>
+      <li>Pennic, F. (2025, December 17). HFMA survey: 80% of health systems adopt GenAI for revenue cycle as documentation risks rise. <i>HIT Consultant</i>. <a href="https://hitconsultant.net/2025/12/17/hfma-survey-80-of-health-systems-adopt-genai-for-revenue-cycle-as-documentation-risks-rise" target="_blank" rel="noopener noreferrer">https://hitconsultant.net/2025/12/17/hfma-survey-80-of-health-systems-adopt-genai-for-revenue-cycle-as-documentation-risks-rise</a></li>
+      <li>Pifer Parduhn, R. (2026, September 11). More than half of hospitals still not fully compliant with price transparency rules: Report. <i>Healthcare Dive</i>. <a href="https://www.healthcaredive.com/news/hospital-compliance-price-transparency-regulations-pra-report/830087/" target="_blank" rel="noopener noreferrer">https://www.healthcaredive.com/news/hospital-compliance-price-transparency-regulations-pra-report/830087/</a></li>
+      <li>Rakshit, S., Rae, M., Claxton, G., Amin, K., &amp; Cox, C. (2024, February 12). <i>The burden of medical debt in the United States</i>. Peterson-KFF Health System Tracker. <a href="https://www.kff.org/health-costs/issue-brief/the-burden-of-medical-debt-in-the-united-states/" target="_blank" rel="noopener noreferrer">https://www.kff.org/health-costs/issue-brief/the-burden-of-medical-debt-in-the-united-states/</a></li>
+      <li>Salesforce. (n.d.). <i>Prompt Builder</i>. <a href="https://www.salesforce.com/artificial-intelligence/prompt-builder/" target="_blank" rel="noopener noreferrer">https://www.salesforce.com/artificial-intelligence/prompt-builder/</a></li>
+      <li>Salesforce Ben. (2026). <i>5 Salesforce career lessons from the 2026 10K report</i>. <a href="https://www.salesforceben.com/5-salesforce-career-lessons-from-the-2026-10k-report/" target="_blank" rel="noopener noreferrer">https://www.salesforceben.com/5-salesforce-career-lessons-from-the-2026-10k-report/</a></li>
+      <li>Smarter Technologies. (2025, October 7). <i>Smarter Technologies and Modern Healthcare release inaugural 2025 AI in RCM national survey results</i> [Press release]. Business Wire. <a href="https://www.businesswire.com/news/home/20251007979563/en" target="_blank" rel="noopener noreferrer">https://www.businesswire.com/news/home/20251007979563/en</a></li>
+    </ol>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">Care Compass gives estimates from published plan rules and Medicare-based prices. It is not medical, legal, or financial advice, and it does not know your own account. Check the final amount with your insurer or the provider's billing office.</div>
+</footer>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  var money=function(n){return "$"+n.toFixed(2)};
+
+
+  /* chart animation: bars grow, ring fills, numbers count up when scrolled into view */
+  if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+    document.documentElement.classList.add("js");
+    document.querySelectorAll(".bars").forEach(function(b){b.querySelectorAll(".bar-fill").forEach(function(f,i){f.style.setProperty("--i",i)})});
+    var count=function(el){
+      if(el.dataset.c)return; el.dataset.c="1";
+      var raw=el.textContent.trim(), m=raw.match(/^([\d,.]+)(.*)$/); if(!m)return;
+      var target=parseFloat(m[1].replace(/,/g,"")), dec=(m[1].split(".")[1]||"").length, suf=m[2], comma=m[1].indexOf(",")>-1, t0=null;
+      function fmt(v){var t=v.toFixed(dec); if(comma)t=Number(t).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}); return t+suf}
+      el.textContent=fmt(0);
+      function step(ts){if(!t0)t0=ts; var p=Math.min((ts-t0)/1300,1), e=1-Math.pow(1-p,3); el.textContent=fmt(target*e); if(p<1)requestAnimationFrame(step); else el.textContent=raw}
+      requestAnimationFrame(step);
+    };
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return; var t=e.target; t.classList.add("go"); cio.unobserve(t);
+      t.querySelectorAll(".ring b").forEach(count); if(t.matches(".stat")||t.matches(".ring"))t.querySelectorAll("b").forEach(count);
+    })},{threshold:.3});
+    document.querySelectorAll(".bars,.ring,.stat").forEach(function(el){cio.observe(el)});
+  }
+
+  /* progress bar + scroll spy */
+  var prog=$("prog");
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform="scaleX("+(h>0?Math.min(1,window.scrollY/h):0)+")";
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  var links={}, navLinks=document.querySelectorAll("#nav a");
+  navLinks.forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  var spyIds=Object.keys(links).filter(function(id){return $(id)}), curId=null;
+  function spyTick(){
+    var y=window.innerHeight*.4, pick=null;
+    spyIds.forEach(function(id){var r=$(id).getBoundingClientRect(); if(r.top<=y && r.bottom>y) pick=id;});
+    if(pick&&pick!==curId){
+      curId=pick;
+      navLinks.forEach(function(a){a.classList.remove("current")});
+      var a=links[pick]; if(a){a.classList.add("current"); var nv=$("nav"); nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+    }
+  }
+  window.addEventListener("scroll",spyTick,{passive:true}); window.addEventListener("resize",spyTick); spyTick();
+  if("IntersectionObserver" in window){
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll(".rv").forEach(function(el){rv.observe(el)});
+  } else { document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")}); }
+
+
+  /* cost calculator */
+  var PLANS={
+    plus1375:{name:"Neighborhood PLUS 1375/2750",ded:1375,oop:7550,coins:20,copay:{office:25,spec:50}},
+    plus2650:{name:"Neighborhood PLUS 2650/5300",ded:2650,oop:5650,coins:0,copay:{office:30,spec:65,er:400}},
+    primary4750:{name:"Neighborhood PRIMARY 4750/9500",ded:4750,oop:8700,coins:40,copay:{office:35,spec:75}},
+    brown:{name:"Brown University SHIP",ded:300,oop:8100,coins:0,copay:{office:15,spec:15,er:100}},
+    vb6000:{name:"VantageBlue Direct 6000/12000",ded:6000,oop:9400,coins:30,copay:{}}
+  };
+  var SVCS={
+    office:{name:"Primary care visit",price:95.19},
+    spec:{name:"Specialist visit",price:135.61},
+    prev:{name:"Preventive visit / immunization",price:137.61},
+    lab:{name:"Blood panel",price:10.33},
+    xray:{name:"Chest X-ray",price:33.07},
+    mri:{name:"MRI, brain",price:195.40},
+    er:{name:"Emergency room (doctor's fee)",price:118.24},
+    proc:{name:"Colonoscopy (doctor's fee)",price:378.10}
+  };
+  var inNet=true;
+  function calc(){
+    var p=PLANS[$("plan").value], key=$("svc").value, s=SVCS[key], price=s.price, pay, why;
+    if(!inNet){pay=price;why="Out-of-network: you pay the full price. No plan rules apply."}
+    else if(key==="prev"){pay=0;why="Preventive care is covered in full on every marketplace plan, so you pay nothing."}
+    else if(p.copay[key]!=null){
+      var c=p.copay[key]; pay=Math.min(c,price);
+      why="Flat copay of "+money(c)+" for this service"+(c>price?", capped at the price on file.":".");
+    } else {
+      var d=p.ded;
+      if(price<=d){pay=price;why="All of it counts toward your "+money(d)+" deductible, so you pay the full price."}
+      else{pay=d+(price-d)*p.coins/100;why="You pay your "+money(d)+" deductible, then "+p.coins+"% of the rest."}
+      if(pay>p.oop){pay=p.oop;why+=" Capped at the out-of-pocket maximum."}
+      else if(price<=d && p.coins>0){why+=" After the deductible, you would pay "+p.coins+"% of later charges."}
+    }
+    var pp=Math.max(price-pay,0), you=price>0?pay/price*100:0;
+    $("r-plan").textContent=p.name; $("r-svc").textContent=s.name;
+    $("r-pay").textContent=money(pay); $("r-of").textContent="of a "+money(price)+" price on file";
+    $("r-you").style.width=you+"%"; $("r-planbar").style.width=(100-you)+"%";
+    $("r-you-t").textContent=money(pay); $("r-plan-t").textContent=money(pp);
+    $("r-why").textContent=why;
+  }
+  $("plan").addEventListener("change",calc); $("svc").addEventListener("change",calc);
+  function setNet(v){inNet=v;$("net-in").setAttribute("aria-pressed",v);$("net-out").setAttribute("aria-pressed",!v);calc()}
+  $("net-in").addEventListener("click",function(){setNet(true)});
+  $("net-out").addEventListener("click",function(){setNet(false)});
+  calc();
+
+  /* repo link: show a note until a GitHub URL is added */
+  $("repo-link").addEventListener("click",function(e){var h=$("repo-link").getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();var m=$("repo-status");m.hidden=false;try{m.scrollIntoView({block:"nearest"})}catch(x){}}});
+
+  /* whatsapp animation */
+  (function(){
+    var chat=$("wa-chat"); if(!chat)return;
+    var msgs=[].slice.call(chat.querySelectorAll(".msg")), typing=$("wa-typing"), steps=[].slice.call(document.querySelectorAll("#wa-steps li")), timers=[];
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function clear(){timers.forEach(clearTimeout);timers=[]}
+    function mark(n){steps.forEach(function(li){var k=+li.getAttribute("data-s");li.classList.toggle("on",k===n);li.classList.toggle("done",k<n)})}
+    function down(){chat.scrollTop=chat.scrollHeight}
+    function showAll(){clear();typing.classList.remove("on");msgs.forEach(function(m){m.classList.remove("hide","pop")});mark(5);steps.forEach(function(li){li.classList.add("done")});steps[4].classList.remove("done");down()}
+    function play(){
+      clear();msgs.forEach(function(m){m.classList.add("hide");m.classList.remove("pop")});typing.classList.remove("on");mark(0);chat.scrollTop=0;
+      var t=500;
+      msgs.forEach(function(m){
+        var bot=m.classList.contains("bot"),n=+m.getAttribute("data-s");
+        if(bot){timers.push(setTimeout(function(){typing.classList.add("on");chat.appendChild(typing);down()},t));t+=1000}
+        else{t+=500}
+        timers.push(setTimeout(function(){typing.classList.remove("on");m.classList.remove("hide");m.classList.add("pop");mark(n);down()},t));
+        t+=bot?1300:700;
+      });
+      timers.push(setTimeout(function(){mark(5);steps.forEach(function(li){li.classList.add("done")});steps[4].classList.remove("done");steps[4].classList.add("on")},t));
+    }
+    $("wa-replay").addEventListener("click",play);
+    $("wa-all").addEventListener("click",showAll);
+    if(reduce){showAll();return}
+    if("IntersectionObserver" in window){
+      var started=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;io.disconnect();play()}})},{threshold:.35});
+      io.observe($("whatsapp"));
+    }
+  })();
+
+  /* show / hide test login */
+  var sc=$("show-cred");
+  if(sc)sc.addEventListener("click",function(){
+    var box=$("cred-box"),open=box.hidden;
+    box.hidden=!open;sc.setAttribute("aria-expanded",open);sc.textContent=open?"Hide test login":"Show test login";
+  });
+
+  /* copy test login */
+  var cb=$("copy-cred");
+  if(cb)cb.addEventListener("click",function(){
+    var t="Username: "+$("cu").textContent+"\nPassword: "+$("cp").textContent;
+    function done(ok){cb.textContent=ok?"Copied":"Select and copy";setTimeout(function(){cb.textContent="Copy"},1800)}
+    try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+
+  /* bill decoder */
+  var BILLS={
+    a:{who:"Alex Rivera (made up)",plan:"VantageBlue Direct 950/1900",ded:950,
+      note:"Primary care copay is flat at $10. The two labs go entirely to the deductible, so Alex pays $46 on a $166 bill.",
+      lines:[
+        {n:"Office visit, established patient",b:130,o:10,u:0,w:"Flat $10 copay"},
+        {n:"Rapid strep test",b:22,o:22,u:22,w:"Under the deductible, so full price"},
+        {n:"Complete blood count",b:14,o:14,u:14,w:"Under the deductible, so full price"}]},
+    b:{who:"Casey Morgan (made up)",plan:"Brown University SHIP",ded:300,
+      note:"The deductible runs out partway through the second line. After that the plan pays, with 0% coinsurance, so the splint costs nothing.",
+      lines:[
+        {n:"Wrist X-ray, 3 views",b:95,o:95,u:95,w:"Under the deductible, so full price"},
+        {n:"Knee X-ray, 2 views",b:250,o:205,u:205,w:"$205 finishes the deductible, then $45 at 0%"},
+        {n:"Splint application",b:75,o:0,u:0,w:"Deductible met, 0% coinsurance"}]}
+  };
+  var cur="a", step=1;
+  function render(){
+    var B=BILLS[cur], rows="", billed=0, owed=0, used=0;
+    for(var i=0;i<B.lines.length;i++){
+      var L=B.lines[i], shown=i<step, now=i===step-1;
+      rows+='<div class="line'+(shown?'':' pending')+(now?' now':'')+'"><span class="nm">'+L.n+'</span><span class="mono">'+money(L.b)+'</span><span class="mono'+(shown?' owe':'')+'">'+(shown?money(L.o):"")+'</span>'+(shown?'<span class="why2">'+L.w+'</span>':'')+'</div>';
+      if(shown){owed+=L.o;used+=L.u}
+      billed+=L.b;
+    }
+    $("d-who").textContent=B.who; $("d-plan").textContent=B.plan;
+    $("d-lines").innerHTML=rows;
+    $("d-billed").textContent=money(billed);
+    $("d-owed").textContent=step>=B.lines.length?money(owed):money(owed)+" so far";
+    $("d-meter").style.width=Math.min(used/B.ded*100,100)+"%";
+    $("d-meter-t").textContent=money(Math.min(used,B.ded))+" of "+money(B.ded);
+    $("d-note").textContent=step>=B.lines.length?B.note:"Press Next charge to see how each line is priced.";
+    $("d-next").disabled=step>=B.lines.length;$("d-all").disabled=step>=B.lines.length;
+  }
+  $("d-next").addEventListener("click",function(){if(step<BILLS[cur].lines.length){step++;render()}});
+  $("d-all").addEventListener("click",function(){step=BILLS[cur].lines.length;render()});
+  $("d-reset").addEventListener("click",function(){step=1;render()});
+  function pick(k){cur=k;step=1;$("tab-a").setAttribute("aria-pressed",k==="a");$("tab-b").setAttribute("aria-pressed",k==="b");render()}
+  $("tab-a").addEventListener("click",function(){pick("a")});
+  $("tab-b").addEventListener("click",function(){pick("b")});
+  render();
+})();
+</script>
+</body>
+</html>
