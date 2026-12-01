@@ -561,27 +561,12 @@ footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px
   </div>
 </header>
 
-<div class="trybar" id="tryit">
-  <div class="wrap">
-    <div class="tb-row">
-      <span class="tb-lbl">Try it now</span>
-      <a class="btn primary" href="https://orgfarm-6b0663963a-dev-ed.develop.my.site.com/coveragechecker/welcome" id="app-link" target="_blank" rel="noopener">Open the live Care Compass app</a>
-      <a class="btn" href="https://github.com/mthatikonda-lang/care-compass" id="repo-link" target="_blank" rel="noopener">View the code</a>
-    </div>
-    <p class="repo-msg" id="repo-status" role="status" aria-live="polite" hidden>Repository link is still a placeholder. Add your GitHub URL, or note that the repo is private and available on request.</p>
-    <p class="test-note"><button type="button" class="tt" id="show-cred" aria-expanded="false" aria-controls="cred-box">Show test login</button>
-        <span id="cred-box" hidden><br>Username: <code class="cred" id="cu">test.demo@mailsac.com.coveragechecker</code><br>Password: <code class="cred" id="cp">NewPassword#2026</code> <button type="button" class="tt copy" id="copy-cred">Copy</button></span><br>Or choose <b>Create an account</b> and sign up with made-up details.<br>The app runs on made-up patients only. No real health data is stored.</p>
-  </div>
-</div>
-
-
 <section class="hero intro2" id="top">
   <div class="bgfx" aria-hidden="true">
     <i class="glow g1"></i><i class="glow g2"></i>
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="ecg-base" d="M0 150 H180 L205 150 L232 84 L268 222 L304 116 L328 150 H560 L585 150 L612 84 L648 222 L684 116 L708 150 H940 L965 150 L992 84 L1028 222 L1064 116 L1088 150 H1200"/><path class="ecg-pulse" pathLength="1000" d="M0 150 H180 L205 150 L232 84 L268 222 L304 116 L328 150 H560 L585 150 L612 84 L648 222 L684 116 L708 150 H940 L965 150 L992 84 L1028 222 L1064 116 L1088 150 H1200"/></svg>
   </div>
   <div class="wrap">
-    <p class="folio">Portfolio · 2026 · Salesforce</p>
     <h1 class="nm">Manusha<br>Thatikonda</h1>
     <p class="role">Salesforce developer and application architect</p>
     <p class="stmt">Seven years of designing, building, and improving Salesforce solutions: data models, Apex, Lightning Web Components, Flow, and integrations. I am now looking for a Salesforce developer or architect role in any domain where Salesforce is used.</p>
@@ -718,25 +703,7 @@ footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px
     })});
   })();
 
-  /* repo link: show a note until a GitHub URL is added */
-  $("repo-link").addEventListener("click",function(e){var h=$("repo-link").getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();var m=$("repo-status");m.hidden=false;try{m.scrollIntoView({block:"nearest"})}catch(x){}}});
-
-  /* show / hide test login */
-  var sc=$("show-cred");
-  if(sc)sc.addEventListener("click",function(){
-    var box=$("cred-box"),open=box.hidden;
-    box.hidden=!open;sc.setAttribute("aria-expanded",open);sc.textContent=open?"Hide test login":"Show test login";
-  });
-
-  /* copy test login */
-  var cb=$("copy-cred");
-  if(cb)cb.addEventListener("click",function(){
-    var t="Username: "+$("cu").textContent+"\nPassword: "+$("cp").textContent;
-    function done(ok){cb.textContent=ok?"Copied":"Select and copy";setTimeout(function(){cb.textContent="Copy"},1800)}
-    try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
-  });
-
-})();
+  })();
 </script>
 </body>
 </html>
