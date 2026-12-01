@@ -64,6 +64,8 @@ li{margin-bottom:.4em}
 @keyframes lg-fill{from{fill:transparent}to{fill:#24335C}}
 @keyframes lg-sweep{0%{stroke-dashoffset:16}55%,100%{stroke-dashoffset:-100}}
 @keyframes lg-beat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.09)}16%{transform:scale(1)}24%{transform:scale(1.06)}32%{transform:scale(1)}}
+.tag-brand{display:inline-flex;align-items:center;gap:7px}
+.tag-logo{width:14px;height:16px;flex:none}
 .logo{flex:none;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(232,163,61,.35))}
 .brand i.x{width:14px;height:14px;border-radius:50%;background:var(--good);box-shadow:0 0 14px var(--good);display:inline-block}
 .topbar nav{display:flex;gap:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);padding-inline:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
@@ -521,7 +523,7 @@ footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px
     <div class="hero-grid">
       <div>
         <div class="tags">
-          <span class="tag live">Case study</span>
+          <span class="tag live tag-brand"><svg class="tag-logo" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 L37 8 V23 C37 33 30 40 20 44 C10 40 3 33 3 23 V8 Z" fill="#24335C" stroke="#E8A33D" stroke-width="3"/><path d="M7 24 H14 L17 15 L22 32 L26 21 L28 24 H33" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Care Compass</span>
           <span class="tag">Salesforce</span>
           <span class="tag">Rhode Island plans and doctors</span>
           <span class="tag">MS Information Technology capstone · Clark University · Fall 2026</span>
@@ -967,7 +969,13 @@ footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px
     </div>
     <div class="grid3 rv">
       <div class="rule"><span class="k">Value</span>For patients, a cost before the visit and a second look at the bill afterward. For a clinic, benefits team, or payer, a front door for the "what will I owe?" call. I expect fewer of those calls and fewer unopened bills. I have not measured either.</div>
-      <div class="rule"><span class="k">Cost</span>I built on a free Developer Edition. A real rollout needs Experience Cloud, WhatsApp messaging, and AI usage licensing sized to the number of patients. I have not priced these.</div>
+      <div class="rule"><span class="k">Cost</span>I built on a free Developer Edition. A real rollout has three running costs. These are estimates at list prices for one clinic with 400 active patients a month, about 2 logins each:
+        <ul>
+          <li>Experience Cloud: $2 to $6 per login a month, about $1,600 to $4,800.</li>
+          <li>AI specialty match: up to about $0.10 per match, about $40.</li>
+          <li>WhatsApp booking: about $0.003 per message, about $7.</li>
+        </ul>
+        That totals about $1,650 to $4,850 a month, or $4 to $12 per active patient. Experience Cloud is almost all of it. I have not priced the production org, support, or commercial price data.</div>
       <div class="rule"><span class="k">Adoption path</span>Start with one clinic or one employer's plans. Load that group's rules and doctors, run it beside the phone line for a quarter, and compare call volume and patient surprise.</div>
     </div>
     <div class="grid2 rv" style="margin-top:38px">
@@ -1005,14 +1013,15 @@ footer{padding-block:40px 64px;color:var(--muted);font-size:.9rem;border-top:1px
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow"><b>09</b>About me and this project</div>
-      <h2>What I learned, who helped, and where the facts came from</h2>
+      <h2>What I learned, who helped, how I used AI, and where the facts came from</h2>
     </div>
     <div class="card prose">
         
         <p>This project started with a bill. Recently I got a hospital bill I did not expect, and I spent days calling my insurer back and forth to understand it. I also asked an AI assistant. It gave me several different answers and told me to confirm with my insurer, so I still could not trust it. That left me with one question: why does nobody know what a visit costs until the bill shows up?</p>
-        <p>My first version used sample data. It worked, but I wasn't comfortable showing numbers I made up. So I spent weeks loading real plan rules, doctors, and prices, and writing down where each figure came from. That slowed me down, and it was the best decision I made.</p>
-        <p>The hardest part was deciding where not to use AI. After my own experience, I kept it away from the money. Cost math lives in Flow and Apex, so the same input always gives the same answer. AI only matches a person's words to a specialty, and keyword rules cover it when AI is off.</p>
-        <p>Testing taught me more than building. I didn't watch my testers, and they found things I would never have tried: a future bill date accepted, a heart concern returning cancer doctors. Next time I would write the test plan earlier and validate every date and ID field from day one.</p>
+        <p>I decided to answer it on Salesforce, the platform I have worked on for seven years. My first version used sample data. It worked, but I wasn't comfortable showing numbers I made up. So I spent weeks loading real plan rules, doctors, and prices, and writing down where each figure came from. That slowed me down, and it was the best decision I made.</p>
+        <p>Real data raised the next question: where should AI be allowed to help? After my own experience with the AI assistant, I kept it away from the money. Cost math lives in Flow and Apex, so the same input always gives the same answer. AI only matches a person's words to a specialty, and keyword rules cover it when AI is off.</p>
+        <p>Once the app worked, I tested it. Testing taught me more than building. I didn't watch my testers, and they found things I would never have tried: a future bill date accepted, a heart concern returning cancer doctors. Next time I would write the test plan earlier and validate every date and ID field from day one.</p>
+        <p>Those fixes are why I trust the app, and why the next steps in section 08 are live insurer data and more states. It is also the kind of work I want to keep doing: Salesforce solutions, in any domain, where a clear answer matters.</p>
       </div>
 
     <h3 style="margin-top:40px">Credits</h3>
